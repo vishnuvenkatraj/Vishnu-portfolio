@@ -9,10 +9,18 @@ export type AchievementTier =
   | "honor"
   | "hackathon-24h"
   | "academic-gold"
+  | "academic-silver"
   | "academic-standard"
   | "professional-ibm"
   | "professional-google"
   | "professional-hedera"
+  | "event-symposium"
+  | "event-technical"
+  | "event-hackathon"
+  | "event-recognition"
+  | "professional-stanford"
+  | "professional-saylor"
+  | "professional-microsoft"
   | "professional-coursera";
 
 export interface AchievementItem {
@@ -101,7 +109,7 @@ export const achievementsData: AchievementItem[] = [
     statusBadge: "3rd Prize Winner",
     date: "2025",
     badgeColor: "#38bdf8",
-    previewImage: "/images/certificates/gencraft-2025.svg",
+    previewImage: "/images/certificates/appathon.jpeg",
     description: "Secured 3rd Prize in the competitive Gencraft Appathon application development contest against multidisciplinary engineering teams.",
     highlights: ["3rd Place Winner", "Rapid App Development", "UI/UX Engineering"],
     credentialId: "GENC-2025-RUNNER-03",
@@ -149,7 +157,7 @@ export const achievementsData: AchievementItem[] = [
     statusBadge: "24H Non-Stop Sprint",
     date: "2025",
     badgeColor: "#8b5cf6",
-    previewImage: "/images/certificates/hackathon-mobilityx-2025.svg",
+    previewImage: "/images/certificates/kpr.jpeg",
     description: "Competed in the 24-hour technical hackathon focused on engineering smart mobility solutions, real-time IoT integration, and low-latency communication.",
     highlights: ["24-Hour Sprint", "Mobility Engineering", "Real-Time Systems"],
     credentialId: "HACK-MX2-2025-PART",
@@ -165,10 +173,78 @@ export const achievementsData: AchievementItem[] = [
     statusBadge: "24H Non-Stop Sprint",
     date: "2026",
     badgeColor: "#8b5cf6",
-    previewImage: "/images/certificates/hackathon-hackmatrix-2026.svg",
+    previewImage: "/images/certificates/hack.jpeg",
     description: "Engineered high-performance web applications within the 24-hour hackathon, architecting modular microservices and automated deployment pipelines.",
     highlights: ["24-Hour Sprint", "Rapid Prototyping", "Agile Engineering"],
     credentialId: "HACK-HMX-2026-PART",
+  },
+  {
+    id: "cert-lt-techgium-9th-edition",
+    title: "L&T TECHgium 9th Edition — AI - Driven BOM Converter",
+    issuerOrEvent: "L&T Technology Services",
+    category: "competitions",
+    categoryLabel: "Competitions & Achievements",
+    type: "Certificate of Recognition",
+    tier: "event-recognition",
+    statusBadge: "L&T TECHgium Recognized",
+    date: "2026",
+    score: "9th Edition Concept Recognition",
+    badgeColor: "#a5004dff",
+    previewImage: "/images/certificates/techgium.jpeg",
+    description: "Awarded a Certificate of Recognition at the 9th Edition of L&T Technology Services TECHgium for the innovative concept on AI - Driven BOM Converter (15 May 2026).",
+    highlights: ["L&T TECHgium", "AI - Driven BOM Converter", "9th Edition", "Innovation Recognition"],
+    credentialId: "TECHGIUM-9TH-15MAY2026-VISHNU",
+  },
+  {
+    id: "cert-xeron-2k25-aaa-cet",
+    title: "XERON 2K25 — National Level Symposium",
+    issuerOrEvent: "AAA College of Engineering and Technology (TECHSAGE)",
+    category: "competitions",
+    categoryLabel: "Competitions & Achievements",
+    type: "Certificate of Participation",
+    tier: "event-symposium",
+    statusBadge: "Symposium Participation Verified",
+    date: "2025",
+    score: "National Level Symposium",
+    badgeColor: "#d81d1dff",
+    previewImage: "/images/certificates/xeron.jpeg",
+    description: "Participated in the national level symposium XERON 2K25 organized by the Departments of AI & DS, CSE (Cyber Security), and IT in association with TECHSAGE at AAA College of Engineering & Technology on 17.04.2025.",
+    highlights: ["XERON 2K25", "National Symposium", "AI & DS / Cyber / IT", "TECHSAGE"],
+    credentialId: "XERON-2K25-17042025-VISHNU",
+  },
+  {
+    id: "cert-chatbuild-gencraft25-mkce",
+    title: "CHATBUILD — GENCRAFT'25 Technical Event",
+    issuerOrEvent: "M. Kumarasamy College of Engineering (CSE & Unstop)",
+    category: "competitions",
+    categoryLabel: "Competitions & Achievements",
+    type: "Certificate of Participation",
+    tier: "event-technical",
+    statusBadge: "GENCRAFT'25 Verified",
+    date: "2025",
+    score: "Technical Event Participation",
+    badgeColor: "#b40909ff",
+    previewImage: "/images/certificates/chatbuild.jpeg",
+    description: "Participated in CHATBUILD as part of GENCRAFT'25, organized by the Department of Computer Science and Engineering at M. Kumarasamy College of Engineering.",
+    highlights: ["CHATBUILD", "GENCRAFT'25", "CSE Event", "MKCE"],
+    credentialId: "GENCRAFT25-CHATBUILD-MKCE-VISHNU",
+  },
+  {
+    id: "cert-ignitrix-hackathon-2025-mkce",
+    title: "IGNITRIX HACKATHON — IGNITRIX 2025",
+    issuerOrEvent: "M. Kumarasamy College of Engineering & Unstop",
+    category: "competitions",
+    categoryLabel: "Competitions & Achievements",
+    type: "Certificate of Participation",
+    tier: "event-hackathon",
+    statusBadge: "Hackathon Participation Verified",
+    date: "2025",
+    score: "Team Orbit Participant",
+    badgeColor: "#c70202ff",
+    previewImage: "/images/certificates/igni.jpeg",
+    description: "Participated as part of Team Orbit in the IGNITRIX HACKATHON of IGNITRIX - 2025 organized by M. Kumarasamy College of Engineering.",
+    highlights: ["IGNITRIX Hackathon", "IGNITRIX 2025", "Team Orbit", "MKCE"],
+    credentialId: "IGNITRIX-2025-ORBIT-MKCE-VISHNU",
   },
 
   // ==========================================
@@ -182,13 +258,13 @@ export const achievementsData: AchievementItem[] = [
     categoryLabel: "Academic Certifications",
     type: "Certification",
     tier: "academic-gold",
-    statusBadge: "Elite + Gold Medal (Top 1%)",
+    statusBadge: "Elite + Gold",
     date: "12-Week Course",
     score: "Score: 95% (Elite + Gold)",
     badgeColor: "#f59e0b",
-    previewImage: "/images/certificates/nptel-hci.svg",
+    previewImage: "/images/certificates/hci.jpg",
     description: "Completed 12-week comprehensive NPTEL engineering course in Human Computer Interaction, achieving an outstanding score of 95% and earning the Elite + Gold designation.",
-    highlights: ["Score: 95%", "Elite + Gold Medal", "Top 1% Percentile", "IIT Mentorship"],
+    highlights: ["Score: 95%", "Elite + Gold", "User-Centered Design"],
     credentialId: "NPTEL24CS95HCI902",
   },
   {
@@ -203,82 +279,115 @@ export const achievementsData: AchievementItem[] = [
     date: "12-Week Course",
     score: "Elite Certification",
     badgeColor: "#f59e0b",
-    previewImage: "/images/certificates/nptel-software-testing.svg",
+    previewImage: "/images/certificates/st.jpg",
     description: "Successfully completed 12-week NPTEL rigorous certification course covering software testing principles, white-box/black-box methodologies, and automated quality verification.",
-    highlights: ["Elite Certified", "Automated Testing", "QA Engineering", "IIT Mentorship"],
+    highlights: ["Elite Certified", "Automated Testing", "QA Engineering"],
     credentialId: "NPTEL24CS78ST884",
   },
-
+  {
+    id: "cert-nptel-programming-java",
+    title: "NPTEL — Programming in Java (12 Weeks)",
+    issuerOrEvent: "NPTEL & Ministry of Education, Govt. of India",
+    category: "academic",
+    categoryLabel: "Academic Certifications",
+    type: "Certification",
+    tier: "academic-silver",
+    statusBadge: "Elite + Silver",
+    date: "12-Week Course",
+    score: "Score: 78% (Elite + Silver)",
+    badgeColor: "#f59e0b",
+    previewImage: "/images/certificates/java_page-0001.jpg",
+    description: "Completed the 12-week NPTEL Programming in Java certification course, achieving a score of 78% and earning the Elite + Silver designation, demonstrating proficiency in Java programming and object-oriented concepts.",
+    highlights: ["Score: 78%", "Elite + Silver", "Java Programming", "Object-Oriented Programming"],
+    credentialId: "",
+  },
   // ==========================================
   // CATEGORY 3: PROFESSIONAL CERTIFICATIONS
   // (IBM, Coursera, Hedera, Google Cloud)
   // ==========================================
   {
-    id: "cert-ibm-software",
-    title: "IBM — Full-Stack Software Engineering & DevOps",
-    issuerOrEvent: "IBM Developer Skills Network",
+    id: "cert-saylor-cs105-python", //[cite: 5]
+    title: "Saylor Academy — CS105: Introduction to Python", //[cite: 5]
+    issuerOrEvent: "Saylor Academy", //[cite: 5]
     category: "professional",
     categoryLabel: "Professional Certifications",
     type: "Certification",
-    tier: "professional-ibm",
-    statusBadge: "IBM Certified Professional",
-    date: "2025",
-    score: "Verified Enterprise Credential",
-    badgeColor: "#0f62fe",
-    previewImage: "/images/certificates/ibm-software-engineering.svg",
-    description: "Demonstrated professional competence in end-to-end full-stack software development, containerization, microservice architecture, and enterprise cloud DevOps standards.",
-    highlights: ["React & Node.js", "Cloud DevOps & CI/CD", "Microservices", "IBM Credential"],
-    credentialId: "IBM-DEV-88912-VISHNU",
+    tier: "professional-saylor",
+    statusBadge: "Saylor Academy Verified", //[cite: 5]
+    date: "2025", //[cite: 5]
+    score: "Grade: 83.52 (36 Hours)", //[cite: 5]
+    badgeColor: "#1b4965",
+    previewImage: "/images/certificates/saylor.jpeg",
+    description: "Completed CS105: Introduction to Python on Saylor Academy (36 total hours, 3.6 continuing education units) with a passing grade of 83.52.", //[cite: 5]
+    highlights: ["Python Programming", "CS105", "36 Course Hours", "3.6 CEUs"], //[cite: 5]
+    credentialId: "1091069358VV", //[cite: 5]
   },
   {
-    id: "cert-google-cloud",
-    title: "Google Cloud — Cloud Computing & Architecture",
-    issuerOrEvent: "Google Cloud Skills Boost",
-    category: "professional",
-    categoryLabel: "Professional Certifications",
-    type: "Certification",
-    tier: "professional-google",
-    statusBadge: "Google Cloud Verified",
-    date: "2025",
-    score: "Specialization Credential",
-    badgeColor: "#4285f4",
-    previewImage: "/images/certificates/google-cloud-foundations.svg",
-    description: "Completed certified coursework in scalable cloud computing infrastructure, Google Cloud Platform compute engines, distributed storage, and modern API orchestration.",
-    highlights: ["GCP Infrastructure", "Kubernetes & Containers", "Cloud Security", "Google Cloud"],
-    credentialId: "GCP-SKILLS-9014-VISHNU",
-  },
-  {
-    id: "cert-hedera",
-    title: "Hedera — Distributed Ledger & Smart Contracts",
-    issuerOrEvent: "Hedera Developer Network & Hashgraph Association",
-    category: "professional",
-    categoryLabel: "Professional Certifications",
-    type: "Certification",
-    tier: "professional-hedera",
-    statusBadge: "Hedera Certified Developer",
-    date: "2025",
-    score: "Web3 DLT Certification",
-    badgeColor: "#00ebd8",
-    previewImage: "/images/certificates/hedera-developer.svg",
-    description: "Recognized for demonstrated mastery of the Hedera Hashgraph consensus service, decentralized smart contract architecture, and enterprise Web3 token integration.",
-    highlights: ["Hashgraph Consensus", "Smart Contracts", "Web3 Architecture", "Hedera DLT"],
-    credentialId: "HBAR-DEV-77341-VISHNU",
-  },
-  {
-    id: "cert-coursera-web",
-    title: "Coursera — Advanced Full-Stack Web Development",
-    issuerOrEvent: "Coursera & Industry Partners",
+    id: "cert-coursera-blogger", //[cite: 1]
+    title: "Coursera — Creating a Free Business Page with Blogger", //[cite: 1]
+    issuerOrEvent: "Coursera Project Network", //[cite: 1]
     category: "professional",
     categoryLabel: "Professional Certifications",
     type: "Certification",
     tier: "professional-coursera",
-    statusBadge: "Coursera Verified Specialization",
-    date: "2025",
-    score: "Professional Specialization",
+    statusBadge: "Coursera Project Verified", //[cite: 1]
+    date: "2025", //[cite: 1]
+    score: "Project Certificate", //[cite: 1]
     badgeColor: "#0056d2",
-    previewImage: "/images/certificates/coursera-fullstack.svg",
-    description: "Successfully completed comprehensive specialization covering modern frontend engineering, asynchronous backend APIs, database optimization, and software design patterns.",
-    highlights: ["Frontend Architecture", "RESTful APIs", "Database Optimization", "DSA Foundations"],
-    credentialId: "COURSERA-VISHNU-8921",
+    previewImage: "/images/certificates/busi.jpeg",
+    description: "Completed a hands-on guided project authorized by Coursera Project Network covering how to set up, customize, and publish a business page using Blogger.", //[cite: 1]
+    highlights: ["Blogger Setup", "Business Page", "Web Publishing", "Coursera Project"], //[cite: 1]
+    credentialId: "0W1Q6UVL5DXA", //[cite: 1]
+  },
+  {
+    id: "cert-ibm-data-science-101", //[cite: 2]
+    title: "IBM — Data Science 101 (DS0101EN)", //[cite: 2]
+    issuerOrEvent: "Cognitive Class & IBM Developer Skills Network", //[cite: 2]
+    category: "professional",
+    categoryLabel: "Professional Certifications",
+    type: "Certification",
+    tier: "professional-ibm",
+    statusBadge: "Cognitive Class Verified", //[cite: 2]
+    date: "2025", //[cite: 2]
+    score: "Passing Grade", //[cite: 2]
+    badgeColor: "#0f62fe",
+    previewImage: "/images/certificates/data.jpeg",
+    description: "Completed Data Science 101 (DS0101EN) on Cognitive Class powered by IBM Developer Skills Network, covering core data science concepts and workflows.", //[cite: 2]
+    highlights: ["Data Science", "DS0101EN", "IBM Skills Network", "Cognitive Class"], //[cite: 2]
+    credentialId: "8389681589c04616b65ca2e4d25e74e8", //[cite: 2]
+  },
+  {
+    id: "cert-microsoft-azure-vision", //[cite: 3]
+    title: "Microsoft — Build a Computer Vision App with Azure Cognitive Services", //[cite: 3]
+    issuerOrEvent: "Microsoft & Coursera Project Network", //[cite: 3]
+    category: "professional",
+    categoryLabel: "Professional Certifications",
+    type: "Certification",
+    tier: "professional-microsoft",
+    statusBadge: "Coursera Project Verified", //[cite: 3]
+    date: "2025", //[cite: 3]
+    score: "Project Certificate", //[cite: 3]
+    badgeColor: "#00a4ef",
+    previewImage: "/images/certificates/micro.jpeg",
+    description: "Completed a guided project authorized by Microsoft on Coursera focused on building a computer vision application using Azure Cognitive Services.", //[cite: 3]
+    highlights: ["Computer Vision", "Azure Cognitive Services", "Microsoft AI", "Coursera Project"], //[cite: 3]
+    credentialId: "1QSEFO96OG3B", //[cite: 3]
+  },
+  {
+    id: "cert-stanford-water-service-study", //[cite: 4]
+    title: "Stanford Osman Lab — End-User Water Service Study", //[cite: 4]
+    issuerOrEvent: "Osman Lab & King Center on Global Development, Stanford University", //[cite: 4]
+    category: "professional",
+    categoryLabel: "Professional Certifications",
+    type: "Certificate of Appreciation", //[cite: 4]
+    tier: "professional-stanford",
+    statusBadge: "Research Participation Verified", //[cite: 4]
+    date: "2025",
+    score: "Certificate of Appreciation", //[cite: 4]
+    badgeColor: "#8c1515",
+    previewImage: "/images/certificates/osman.jpeg",
+    description: "Awarded in recognition of participation in the research study Developing a Consistent Metric to Measure End-User Water Service in Developing Countries, conducted by Stanford Osman Lab with M. Kumarasamy College of Engineering and supported by the King Center on Global Development.", //[cite: 4]
+    highlights: ["Stanford Osman Lab", "Water Service Metrics", "Research Study", "Global Development"], //[cite: 4]
+    credentialId: "STANFORD-OSMAN-WATER-VISHNU", //[cite: 4]
   },
 ];

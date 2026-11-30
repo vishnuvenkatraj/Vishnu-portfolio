@@ -90,7 +90,7 @@ export const projectsData: Project[] = [
     timeline: "Completed and Demonstrable",
     role: "Frontend Engineer & AI Integration Lead",
     stats: [
-      { label: "Role Portals", value: "3 Portals" },
+      { label: "Role Portals", value: "6 Portals" },
       { label: "Core AI", value: "Generative AI" },
       { label: "Access Security", value: "Role-Based" },
       { label: "Status", value: "Demonstrable" },
@@ -114,22 +114,22 @@ export const projectsData: Project[] = [
     ],
     changelog: [
       {
-        date: "Feb 2026",
+        date: "dec 2024",
         title: "Clinical Workflow Modeling & Role Specs",
         description: "Defined tripartite access policies and authorization workflows for patients, clinical doctors, and administrative staff.",
       },
       {
-        date: "Apr 2026",
+        date: "jan 2025",
         title: "Core Portal & RBAC Implementation",
         description: "Built authentication flows, consultation scheduling, and medical document management interfaces.",
       },
       {
-        date: "Jun 2026",
+        date: "feb 2025",
         title: "Generative AI Clinical Assistant Integration",
         description: "Integrated Gemini API for symptom triage and automated health summary generation.",
       },
       {
-        date: "Aug 2026",
+        date: "Mar 2025",
         title: "Testing, Demonstration & UI Optimization",
         description: "Completed end-to-end user testing and responsive optimization across desktop and mobile devices.",
       },
@@ -243,7 +243,7 @@ export const projectsData: Project[] = [
     ],
     changelog: [
       {
-        date: "Mar 2026",
+        date: "Apr 2025",
         title: "Civic Problem Analysis & E-Governance Scope",
         description: "Researched municipal complaint bottlenecks and citizen response turnaround times across district zones.",
       },
@@ -253,12 +253,12 @@ export const projectsData: Project[] = [
         description: "Prototyped similarity detection algorithm for clustered local municipal issues and citizen reporting flows.",
       },
       {
-        date: "Jul 2026",
+        date: "Jun 2025",
         title: "SLA Guardian & Officer Escalation Engine",
         description: "Engineered automated alerts and grievance resolution timeline tracking across administrative tiers.",
       },
       {
-        date: "Sep 2026",
+        date: "Jul 2025",
         title: "End-to-End Validation & Case Study Demonstration",
         description: "Validated cross-district triage accuracy and finalized demonstrator platform.",
       },
@@ -484,17 +484,17 @@ export const projectsData: Project[] = [
     ],
     changelog: [
       {
-        date: "Nov 2025",
+        date: "jul 2026",
         title: "Confined Space Rescue Hazard Analysis",
         description: "Researched toxic gas fatality statistics and secondary rescuer casualties in sewer line operations.",
       },
       {
-        date: "Feb 2026",
+        date: "Aug 2026",
         title: "Passive Chem-Mech Actuation Synthesis",
         description: "Formulated non-electrical explosive-safe trigger mechanism based on gas reactivity.",
       },
       {
-        date: "2026",
+        date: "Sep 2026",
         title: "Patent Publication — Indian Patent Office",
         description: "Officially published under Application Number 202641130488 in the Indian Patent Office publication search system.",
       },
