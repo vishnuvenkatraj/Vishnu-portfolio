@@ -13,7 +13,7 @@ import {
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="relative py-28 overflow-hidden bg-background">
+    <section id="experience" className="section-divider relative py-24 sm:py-28 overflow-hidden bg-background">
       {/* Background radial glow */}
       <div className="absolute top-1/2 right-10 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
 

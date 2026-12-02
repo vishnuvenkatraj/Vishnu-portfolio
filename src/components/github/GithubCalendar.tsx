@@ -188,7 +188,7 @@ export function GithubCalendar() {
   }, [repos, selectedFilter]);
 
   return (
-    <section className="relative py-20 overflow-hidden bg-background">
+    <section id="github" className="section-divider relative py-20 sm:py-24 overflow-hidden bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="rounded-2xl border border-white/10 light:border-[#89958B]/35 bg-[#070b16]/90 light:bg-[#FAF7F2] backdrop-blur-xl p-6 sm:p-8 space-y-6 light:shadow-md">
           {/* GitHub Header */}

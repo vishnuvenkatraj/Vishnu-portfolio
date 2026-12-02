@@ -28,19 +28,44 @@ import {
   BookOpen,
   Building2,
   Globe,
+  Search,
+  ArrowUpDown,
+  X,
 } from "lucide-react";
 
 type ActiveTab = CertificateCategory | "all";
 
 export function AchievementsSection() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("competitions");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortNewestFirst, setSortNewestFirst] = useState(false);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
 
-  // Filter items by category
+  // Filter items by category, search query, and optional year sort
   const filteredItems = useMemo(() => {
-    if (activeTab === "all") return achievementsData;
-    return achievementsData.filter((item) => item.category === activeTab);
-  }, [activeTab]);
+    const query = searchQuery.trim().toLowerCase();
+    const base = achievementsData.filter((item) => {
+      const matchesTab = activeTab === "all" || item.category === activeTab;
+      if (!matchesTab) return false;
+      if (!query) return true;
+      return (
+        item.title.toLowerCase().includes(query) ||
+        item.issuerOrEvent.toLowerCase().includes(query) ||
+        item.description.toLowerCase().includes(query) ||
+        item.date.toLowerCase().includes(query) ||
+        (item.highlights && item.highlights.some((h) => h.toLowerCase().includes(query)))
+      );
+    });
+
+    if (!sortNewestFirst) return base;
+
+    const extractYear = (dateStr: string) => {
+      const match = dateStr.match(/\b(20\d{2})\b/);
+      return match ? parseInt(match[1], 10) : 0;
+    };
+
+    return [...base].sort((a, b) => extractYear(b.date) - extractYear(a.date));
+  }, [activeTab, searchQuery, sortNewestFirst]);
 
   // Counts per category
   const counts = useMemo(() => {
@@ -67,7 +92,7 @@ export function AchievementsSection() {
   };
 
   return (
-    <section id="achievements" className="relative py-28 overflow-hidden bg-background">
+    <section id="achievements" className="section-divider relative py-24 sm:py-28 overflow-hidden bg-background">
       {/* Dynamic Ambient Background Glows */}
       <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-cyan-600/10 dark:bg-cyan-500/10 light:bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-1/4 w-[450px] h-[450px] bg-purple-600/10 dark:bg-purple-500/10 light:bg-purple-500/5 rounded-full blur-[140px] pointer-events-none" />
@@ -94,7 +119,7 @@ export function AchievementsSection() {
             {/* Quick Stat Counter Badge */}
             <div className="flex items-center gap-3 shrink-0">
               <div className="px-4 py-2 rounded-xl bg-white/[0.03] light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/30 shadow-sm text-center">
-                <span className="block text-2xl font-mono font-extrabold text-cyan-400 light:text-[#702B40]">
+                <span className="block text-2xl font-mono tabular-nums font-extrabold text-cyan-400 light:text-[#702B40]">
                   {counts.all}
                 </span>
                 <span className="text-[10px] uppercase font-mono text-slate-400 light:text-[#5C6764] tracking-wider">
@@ -291,7 +316,8 @@ export function AchievementsSection() {
               {activeTab === "competitions" && "Competitive hackathons, appathons, national innovation summits and honors."}
               {activeTab === "academic" && "NPTEL engineering courses verified by Ministry of Education, Govt. of India & IIT."}
               {activeTab === "professional" && "Enterprise-grade technical certifications from IBM, Google Cloud, Hedera & Coursera."}
-              {activeTab === "all" && "Showing all 12 verified credentials across competitions, academic, and industry."}
+              {activeTab === "all" &&
+                `Showing all ${counts.all} verified credentials across competitions, academic, and industry.`}
             </span>
           </div>
 
@@ -300,7 +326,70 @@ export function AchievementsSection() {
           </span>
         </div>
 
-        {/* Cards Grid */}
+        {/* Search & Year Sort Toolbar */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 light:text-[#89958B]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search certificates, issuers, or topics..."
+              aria-label="Search certificates"
+              className="w-full pl-10 pr-9 py-2 text-xs sm:text-sm rounded-xl bg-white/[0.03] light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 text-white light:text-[#252B29] placeholder-slate-400 light:placeholder-[#5E6A66] focus:outline-none focus:border-cyan-400 light:focus:border-[#702B40] focus:ring-1 focus:ring-cyan-400/50 light:focus:ring-[#702B40]/30 light:shadow-sm transition-all"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear certificate search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 light:text-[#702B40] hover:text-white light:hover:text-[#582031] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setSortNewestFirst((prev) => !prev)}
+            className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-mono transition-all cursor-pointer shrink-0 ${
+              sortNewestFirst
+                ? "bg-cyan-500/20 light:bg-[#702B40] text-cyan-300 light:text-[#FAF7F2] border-cyan-400/40 light:border-[#702B40] font-semibold"
+                : "bg-white/[0.03] light:bg-[#FAF7F2] text-slate-300 light:text-[#252B29] border-white/10 light:border-[#89958B]/35 hover:border-cyan-500/40 light:hover:border-[#702B40]/40 light:shadow-sm"
+            }`}
+          >
+            <ArrowUpDown className="w-3.5 h-3.5" />
+            <span>{sortNewestFirst ? "Sorted: Newest Year First" : "Sort by Year (2026 -> 2025)"}</span>
+          </button>
+        </div>
+
+        {/* Cards Grid or Empty State */}
+        {filteredItems.length === 0 ? (
+          <div className="p-12 text-center rounded-2xl bg-white/[0.02] light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 space-y-3">
+            <p className="text-slate-300 light:text-[#4A5551] text-sm">
+              No certificates found matching &ldquo;{searchQuery}&rdquo; in this tab.
+            </p>
+            <div className="flex items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="px-4 py-1.5 rounded-lg bg-cyan-500/20 light:bg-[#702B40] text-cyan-300 light:text-[#FAF7F2] text-xs font-mono cursor-pointer"
+              >
+                Clear Search
+              </button>
+              {activeTab !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("all")}
+                  className="px-4 py-1.5 rounded-lg bg-white/5 light:bg-[#F5F0E6] border border-white/10 light:border-[#89958B]/35 text-slate-300 light:text-[#252B29] text-xs font-mono cursor-pointer"
+                >
+                  Search All Tabs
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {filteredItems.map((item, index) => {
             const isWinner1st = item.tier === "winner-1st";
@@ -313,7 +402,7 @@ export function AchievementsSection() {
             return (
               <div
                 key={item.id}
-                className={`group relative rounded-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg ${
+                className={`group relative rounded-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden shadow-lg ${
                   isWinner1st
                     ? "bg-gradient-to-b from-amber-500/15 via-[#070b16] to-[#04060d] light:from-[#702B40]/15 light:via-[#FAF7F2] light:to-[#FAF7F2] border-2 border-amber-400/70 light:border-[#702B40] shadow-[0_0_35px_rgba(251,191,36,0.18)] light:shadow-md hover:shadow-[0_0_45px_rgba(251,191,36,0.28)]"
                     : isWinner3rd
@@ -509,6 +598,7 @@ export function AchievementsSection() {
             );
           })}
         </div>
+        )}
       </div>
 
       {/* Interactive Lightbox Viewer with Next / Previous Gallery Navigation */}

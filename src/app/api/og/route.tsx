@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { profileData } from "@/data/profile";
 
+export const runtime = "edge";
+
 export async function GET() {
   return new ImageResponse(
     (
@@ -58,7 +60,7 @@ export async function GET() {
               color: "#34d399",
               fontSize: "15px",
               fontWeight: 600,
-              width: "fit-content",
+              alignSelf: "flex-start",
             }}
           >
             Indian Patent Application #202641130488 • Published

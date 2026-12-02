@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { profileData } from "@/data/profile";
 import { NAV_LINKS } from "@/components/navigation/Navbar";
 import { scrollToElement } from "@/lib/utils";
-import { ArrowUp, Github, Linkedin, Mail, Phone, Heart } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 import { HackerRankIcon } from "@/components/ui/BrandIcons";
+import { showToast } from "@/components/ui/ToastNotification";
 
 export function Footer() {
   const pathname = usePathname();
@@ -107,8 +108,13 @@ export function Footer() {
             </a>
             <a
               href={`mailto:${profileData.socials.email}`}
+              onClick={() => {
+                navigator.clipboard?.writeText(profileData.socials.email);
+                showToast(`Copied ${profileData.socials.email} & opening mail...`);
+              }}
               className="text-slate-400 light:text-[#5C6764] hover:text-cyan-400 light:hover:text-[#702B40] transition-colors"
               aria-label="Send Email"
+              title={`Email ${profileData.socials.email}`}
             >
               <Mail className="w-4 h-4" />
             </a>

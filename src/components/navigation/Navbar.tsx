@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { profileData } from "@/data/profile";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { scrollToElement } from "@/lib/utils";
@@ -21,6 +21,7 @@ export const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const isHomePage = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
@@ -55,7 +56,7 @@ export function Navbar() {
     if (isHomePage) {
       scrollToElement(id);
     } else {
-      window.location.href = `/#${id}`;
+      router.push(`/#${id}`);
     }
   };
 

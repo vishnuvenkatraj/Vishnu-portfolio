@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Download,
@@ -9,22 +11,30 @@ import {
   Mail,
   Phone,
   MapPin,
-  ExternalLink,
   Github,
   Linkedin,
-  Award,
-  BookOpen,
-  Briefcase,
-  Code2,
-  FileCheck2,
-  Sparkles,
+  Loader2,
 } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export default function ResumePage() {
+  const router = useRouter();
+  const [isReturning, setIsReturning] = useState(false);
+
+  useEffect(() => {
+    router.prefetch("/");
+  }, [router]);
+
   const handlePrint = () => {
     window.print();
+  };
+
+  const handleBackToPortfolio = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (isReturning) return;
+    setIsReturning(true);
+    router.push("/");
   };
 
   return (
@@ -33,10 +43,21 @@ export default function ResumePage() {
       <div className="sticky top-4 z-40 max-w-4xl mx-auto mb-8 flex flex-wrap items-center justify-between gap-4 p-3 rounded-2xl bg-[#0a0f1d]/90 light:bg-[#FAF7F2]/90 backdrop-blur-md border border-white/10 light:border-[#89958B]/35 shadow-2xl print:hidden">
         <Link
           href="/"
+          prefetch={true}
+          onClick={handleBackToPortfolio}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 light:bg-[#F5F0E6] light:hover:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 hover:border-cyan-500/40 light:hover:border-[#702B40]/50 text-sm font-medium text-slate-200 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] transition-all cursor-pointer shadow-sm active:scale-95"
         >
-          <ArrowLeft className="w-4 h-4 text-cyan-400 light:text-[#702B40]" />
-          <span>Back to Portfolio</span>
+          {isReturning ? (
+            <>
+              <Loader2 className="w-4 h-4 text-cyan-400 light:text-[#702B40] animate-spin" />
+              <span>Returning to Portfolio...</span>
+            </>
+          ) : (
+            <>
+              <ArrowLeft className="w-4 h-4 text-cyan-400 light:text-[#702B40]" />
+              <span>Back to Portfolio</span>
+            </>
+          )}
         </Link>
 
         <div className="flex items-center gap-3">
@@ -55,8 +76,6 @@ export default function ResumePage() {
           <a
             href={profileData.resume.url}
             download={profileData.resume.filename}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 light:from-[#702B40] light:to-[#551E2E] hover:from-cyan-400 hover:to-blue-500 text-black light:text-[#FAF7F2] text-sm font-semibold shadow-[0_0_20px_rgba(6,182,212,0.3)] light:shadow-lg light:shadow-[#702B40]/25 transition-all cursor-pointer active:scale-95"
           >
             <Download className="w-4 h-4" />
@@ -203,163 +222,154 @@ export default function ResumePage() {
                   <span>SBK Higher Secondary School</span>
                   <span>2024</span>
                 </div>
-                <div className="text-xs font-mono text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-0.5">
-                  Percentage: 81.83%
+                  <div className="text-xs font-mono text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-0.5">
+                    81.83%
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <div className="flex justify-between items-baseline flex-wrap gap-1">
-                  <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
-                    Secondary School Leaving Certificate (SSLC)
-                  </h3>
-                  <span className="text-xs text-slate-400 light:text-[#5C6764] font-mono">
-                    Aruppukottai, Tamil Nadu
-                  </span>
-                </div>
-                <div className="flex justify-between items-baseline flex-wrap gap-1 text-xs text-slate-400 light:text-[#5C6764] print:text-slate-700">
-                  <span>SBK Higher Secondary School</span>
-                  <span>2022</span>
-                </div>
-                <div className="text-xs font-mono text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-0.5">
-                  Percentage: 78.2%
+                <div>
+                  <div className="flex justify-between items-baseline flex-wrap gap-1">
+                    <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
+                      SSLC
+                    </h3>
+                    <span className="text-xs text-slate-400 light:text-[#5C6764] font-mono">
+                      Aruppukottai, Tamil Nadu
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-baseline flex-wrap gap-1 text-xs text-slate-400 light:text-[#5C6764] print:text-slate-700">
+                    <span>SBK Higher Secondary School</span>
+                    <span>2022</span>
+                  </div>
+                  <div className="text-xs font-mono text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-0.5">
+                    78.2%
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          {/* SKILLS & COMPETENCIES */}
-          <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-3 font-mono">
-              Skills &amp; Areas of Competency
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
-              <div>
-                <span className="font-semibold text-white light:text-[#252B29] print:text-black">
-                  Technical Skills:{" "}
-                </span>
-                <span>Java, Data Structures &amp; Algorithms, Object-Oriented Programming, C</span>
-              </div>
-              <div>
-                <span className="font-semibold text-white light:text-[#252B29] print:text-black">
-                  Tools &amp; Technologies:{" "}
-                </span>
-                <span>HTML &amp; CSS, Git &amp; GitHub, MySQL</span>
-              </div>
-              <div>
-                <span className="font-semibold text-white light:text-[#252B29] print:text-black">
-                  Areas of Interest:{" "}
-                </span>
-                <span>Database Management Systems, Business Analytics, Web Development, Software Engineering</span>
-              </div>
-              <div>
-                <span className="font-semibold text-white light:text-[#252B29] print:text-black">
-                  Soft Skills:{" "}
-                </span>
-                <span>Adaptability, Teamwork &amp; Collaboration, Time Management, Critical Thinking</span>
-              </div>
-            </div>
-          </section>
-
-          {/* PROJECTS */}
-          <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-3 font-mono">
-              Projects
-            </h2>
-            <div className="space-y-4">
-              <div>
-                <div className="flex justify-between items-baseline flex-wrap gap-1">
-                  <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
-                    AI-Powered Healthcare Management System (MediConnect)
-                  </h3>
-                  <span className="text-xs font-mono text-cyan-400 light:text-[#702B40] print:text-slate-700 font-medium">
-                    Frontend Engineer &amp; AI Integration Lead
-                  </span>
-                </div>
-                <p className="text-xs italic text-slate-400 light:text-[#5C6764] mb-1">
-                  Tech: React, Node.js, Generative AI (Gemini API), role-based authentication
-                </p>
-                <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
-                  <li>
-                    Designed and built the frontend for a healthcare platform that digitizes clinical workflows with secure role-based access for doctors, staff, and patients.
-                  </li>
-                  <li>
-                    Integrated Generative AI features for symptom analysis, medical assistance, and administrative insights, reducing manual triage effort.
-                  </li>
-                  <li>
-                    Collaborated across frontend and AI-integration workstreams to ship a working end-to-end demo.
-                  </li>
+            {/* AREAS OF INTEREST / TECHNICAL SKILLS / TOOLS / SOFT SKILLS */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <section>
+                <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-2 font-mono">
+                  Areas of Interest
+                </h2>
+                <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                  <li>Database Management Systems</li>
+                  <li>Business Analytics</li>
+                  <li>Web Development</li>
+                  <li>Software Engineering</li>
                 </ul>
-              </div>
+              </section>
 
-              <div>
-                <div className="flex justify-between items-baseline flex-wrap gap-1">
-                  <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
-                    CivicConnect — AI-Powered E-Governance Platform
-                  </h3>
-                  <span className="text-xs font-mono text-cyan-400 light:text-[#702B40] print:text-slate-700 font-medium">
-                    AI Integration Engineer
-                  </span>
-                </div>
-                <p className="text-xs italic text-slate-400 light:text-[#5C6764] mb-1">
-                  Tech: React, Google Gemini API, analytics/ML for issue classification
-                </p>
-                <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
-                  <li>
-                    Built an AI-powered e-governance platform to manage public grievances across multiple districts.
-                  </li>
-                  <li>
-                    Implemented analytics for duplicate-issue detection and SLA-risk prediction, helping prioritize urgent complaints.
-                  </li>
-                  <li>
-                    Designed the UI/UX flow to make grievance submission and tracking simple for end users.
-                  </li>
+              <section>
+                <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-2 font-mono">
+                  Technical Skills
+                </h2>
+                <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                  <li>Java</li>
+                  <li>Data Structures &amp; Algorithms</li>
+                  <li>Object-Oriented Programming</li>
+                  <li>C</li>
                 </ul>
-              </div>
+              </section>
+
+              <section>
+                <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-2 font-mono">
+                  Tools &amp; Technologies
+                </h2>
+                <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                  <li>HTML &amp; CSS</li>
+                  <li>Git &amp; GitHub</li>
+                  <li>MySQL</li>
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-2 font-mono">
+                  Soft Skills
+                </h2>
+                <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                  <li>Adaptability</li>
+                  <li>Teamwork &amp; Collaboration</li>
+                  <li>Time Management</li>
+                  <li>Critical Thinking</li>
+                </ul>
+              </section>
             </div>
-          </section>
 
-          {/* PATENT PUBLICATION */}
-          <section>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-3 font-mono">
-              Patent Publication
-            </h2>
-            <div className="space-y-3">
-              <div>
-                <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
-                  FlowVault — Self-Reconfiguring Storm Drain
-                </h3>
-                <p className="text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-1">
-                  Designed a passive hydraulic-mechanical storm-drain system that automatically redirects drainage from a severely clogged section to the next available section without electronics or external power.
-                </p>
+            {/* PROJECTS */}
+            <section>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-3 font-mono">
+                Projects
+              </h2>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
+                    AI-Powered Healthcare Management System — Frontend Engineer &amp; AI Integration Lead
+                  </h3>
+                  <p className="text-xs italic text-slate-400 light:text-[#5C6764] mb-1">
+                    Tech: React, Node.js, Generative AI (Gemini API), role-based authentication
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                    <li>
+                      Designed and built the frontend for a healthcare platform that digitizes clinical workflows with secure role-based access for doctors, staff, and patients.
+                    </li>
+                    <li>
+                      Integrated Generative AI features for symptom analysis, medical assistance, and administrative insights, reducing manual triage effort.
+                    </li>
+                    <li>
+                      Collaborated across frontend and AI-integration workstreams to ship a working end-to-end demo.
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
+                    CivicConnect — AI Integration Engineer
+                  </h3>
+                  <p className="text-xs italic text-slate-400 light:text-[#5C6764] mb-1">
+                    Tech: React, Google Gemini API, analytics/ML for issue classification
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                    <li>
+                      Built an AI-powered e-governance platform to manage public grievances across multiple districts.
+                    </li>
+                    <li>
+                      Implemented analytics for duplicate-issue detection and SLA-risk prediction, helping prioritize urgent complaints.
+                    </li>
+                    <li>
+                      Designed the UI/UX flow to make grievance submission and tracking simple for end users.
+                    </li>
+                  </ul>
+                </div>
               </div>
+            </section>
 
-              <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-1">
+            {/* PATENT PUBLICATION */}
+            <section>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-3 font-mono">
+                Patent Publication
+              </h2>
+              <div className="space-y-3">
+                <div>
+                  <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
+                    FlowVault — Self-Reconfiguring Storm Drain
+                  </h3>
+                  <p className="text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-1">
+                    Designed a passive hydraulic-mechanical storm-drain system that automatically redirects drainage from a severely clogged section to the next available section without electronics or external power.
+                  </p>
+                </div>
+
+                <div>
                   <h3 className="font-semibold text-white light:text-[#252B29] print:text-black text-sm">
                     RESQTRAK — Gas-Triggered Mechanical Auto-Extraction System
                   </h3>
-                  <span className="text-[11px] font-mono text-cyan-400 light:text-[#702B40] font-semibold print:text-slate-700">
-                    Published Patent (IPO #202641130488)
-                  </span>
-                </div>
-                <p className="text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-1">
-                  Published patent under the Indian Patent Office (Application No: 202641130488). Designed a passive H₂S-triggered rescue system converting toxic gas exposure into mechanical actuation for automatic confined-space worker retrieval without electrical ignition risk.
-                </p>
-                <div className="mt-1 print:hidden">
-                  <a
-                    href="https://iprsearch.ipindia.gov.in/PublicSearch/PublicationSearch/ApplicationStatus"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-cyan-400 light:text-[#702B40] hover:underline"
-                  >
-                    <span>Verify in IPO Portal</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  <p className="text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800 mt-1">
+                    Designed a passive H₂S-triggered rescue system that converts hazardous gas exposure into mechanical actuation for automatic confined-space worker retrieval.
+                  </p>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
 
           {/* INTERNSHIP */}
           <section>
@@ -426,18 +436,27 @@ export default function ResumePage() {
           </section>
 
           {/* LANGUAGES & HOBBIES */}
-          <section className="border-t border-white/5 light:border-[#89958B]/20 print:border-slate-300 pt-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
-              <div>
-                <span className="font-semibold text-white light:text-[#252B29] print:text-black">Languages: </span>
-                <span>Tamil (Read, Write, Speak) • English (Read, Write, Speak)</span>
-              </div>
-              <div>
-                <span className="font-semibold text-white light:text-[#252B29] print:text-black">Hobbies: </span>
-                <span>Listening to Music • Learning New Technologies</span>
-              </div>
-            </div>
-          </section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <section>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-2 font-mono">
+                Languages
+              </h2>
+              <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                <li>Tamil — Read, Write, Speak</li>
+                <li>English — Read, Write, Speak</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-cyan-400 light:text-[#702B40] print:text-slate-900 border-b border-cyan-500/20 light:border-[#89958B]/25 print:border-slate-300 pb-1 mb-2 font-mono">
+                Hobbies
+              </h2>
+              <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-300 light:text-[#4A5551] print:text-slate-800">
+                <li>Listening to Music</li>
+                <li>Learning New Technologies</li>
+              </ul>
+            </section>
+          </div>
         </div>
       </main>
     </div>

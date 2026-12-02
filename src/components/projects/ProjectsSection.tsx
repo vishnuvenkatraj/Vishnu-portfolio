@@ -16,7 +16,7 @@ export function ProjectsSection() {
   }, [selectedCategory]);
 
   return (
-    <section id="projects" className="relative py-28 overflow-hidden">
+    <section id="projects" className="section-divider relative py-24 sm:py-28 overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[150px] pointer-events-none" />
 

@@ -138,7 +138,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-28 overflow-hidden bg-background">
+    <section id="contact" className="section-divider relative py-24 sm:py-28 overflow-hidden bg-background">
       {/* Background radial glow */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-cyan-600/10 rounded-full blur-[150px] pointer-events-none" />
 
@@ -255,8 +255,7 @@ export function ContactSection() {
                   <a
                     href={profileData.resume.url}
                     download={profileData.resume.filename}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={() => showToast(`Downloading ${profileData.resume.filename}...`)}
                     className="p-3 rounded-xl bg-white/[0.02] light:bg-[#F5F0E6] hover:bg-white/5 light:hover:bg-[#FAF7F2] border border-white/10 light:border-[#702B40]/30 hover:border-cyan-500/30 light:hover:border-[#702B40] text-xs font-mono text-cyan-300 light:text-[#702B40] hover:text-cyan-200 flex items-center gap-2 transition-all light:shadow-sm font-semibold"
                   >
                     <FileText className="w-4 h-4 text-cyan-400 light:text-[#702B40]" />

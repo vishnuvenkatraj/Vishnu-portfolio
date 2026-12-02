@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
 import { skillsData } from "@/data/skills";
-import { Sparkles, RefreshCw, Compass, Play, Pause, Flame } from "lucide-react";
+import { Sparkles, RefreshCw, Compass, Flame, Lock, Unlock } from "lucide-react";
 
 export function SkillsSandbox() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -11,11 +11,30 @@ export function SkillsSandbox() {
   const engineRef = useRef<Matter.Engine | null>(null);
   const runnerRef = useRef<Matter.Runner | null>(null);
   const activeItemRef = useRef<string | null>(null);
+  const isLightRef = useRef<boolean>(false);
   const [gravityMode, setGravityMode] = useState<"earth" | "zero" | "inverted">("earth");
-  const [activeItem, setActiveItem] = useState<string | null>(null);
+  const [, setActiveItem] = useState<string | null>(null);
+  const [isTouchDragEnabled, setIsTouchDragEnabled] = useState<boolean>(false);
 
   useEffect(() => {
     if (!containerRef.current || !canvasRef.current) return;
+
+    const updateThemeRef = () => {
+      isLightRef.current = document.documentElement.classList.contains("light");
+    };
+    updateThemeRef();
+
+    const handleThemeEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<"dark" | "light">;
+      if (customEvent.detail) {
+        isLightRef.current = customEvent.detail === "light";
+      } else {
+        updateThemeRef();
+      }
+    };
+
+    window.addEventListener("theme-change", handleThemeEvent);
+    window.addEventListener("storage", updateThemeRef);
 
     const {
       Engine,
@@ -146,10 +165,11 @@ export function SkillsSandbox() {
 
     const render = () => {
       if (!isVisible) return;
+      const isLight = isLightRef.current;
       ctx.clearRect(0, 0, width, height);
 
       // Draw subtle background grid lines
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
+      ctx.strokeStyle = isLight ? "rgba(137, 149, 139, 0.16)" : "rgba(255, 255, 255, 0.03)";
       ctx.lineWidth = 1;
       const gridSize = 40;
       for (let x = 0; x < width; x += gridSize) {
@@ -182,8 +202,22 @@ export function SkillsSandbox() {
         ctx.beginPath();
         ctx.roundRect(-bWidth / 2, -bHeight / 2, bWidth, bHeight, radius);
 
-        // Fill with glass gradient
-        if (isHovered) {
+        // Fill with glass gradient (theme-aware)
+        if (isLight) {
+          if (isHovered) {
+            ctx.fillStyle = "rgba(112, 43, 64, 0.14)";
+            ctx.strokeStyle = "#702B40";
+            ctx.lineWidth = 2;
+            ctx.shadowColor = "rgba(112, 43, 64, 0.25)";
+            ctx.shadowBlur = 12;
+          } else {
+            ctx.fillStyle = "rgba(250, 247, 242, 0.94)";
+            ctx.strokeStyle = "rgba(137, 149, 139, 0.45)";
+            ctx.lineWidth = 1;
+            ctx.shadowColor = "rgba(37, 43, 41, 0.08)";
+            ctx.shadowBlur = 6;
+          }
+        } else if (isHovered) {
           ctx.fillStyle = "rgba(14, 165, 233, 0.35)";
           ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 2;
@@ -205,11 +239,17 @@ export function SkillsSandbox() {
         // Colored status dot
         ctx.beginPath();
         ctx.arc(-bWidth / 2 + 15, 0, 4, 0, Math.PI * 2);
-        ctx.fillStyle = color || "#00f2fe";
+        ctx.fillStyle = isLight && isHovered ? "#702B40" : color || "#00f2fe";
         ctx.fill();
 
         // Skill text label
-        ctx.fillStyle = isHovered ? "#ffffff" : "#e2e8f0";
+        ctx.fillStyle = isLight
+          ? isHovered
+            ? "#702B40"
+            : "#252B29"
+          : isHovered
+          ? "#ffffff"
+          : "#e2e8f0";
         ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
@@ -264,6 +304,8 @@ export function SkillsSandbox() {
       observer.disconnect();
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("theme-change", handleThemeEvent);
+      window.removeEventListener("storage", updateThemeRef);
       Runner.stop(runner);
       Composite.clear(engine.world, false);
       Engine.clear(engine);
@@ -313,27 +355,49 @@ export function SkillsSandbox() {
   };
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#060a17]/90 backdrop-blur-xl overflow-hidden shadow-2xl relative">
+    <div className="rounded-2xl border border-white/10 light:border-[#89958B]/35 bg-[#060a17]/90 light:bg-[#FAF7F2] backdrop-blur-xl overflow-hidden shadow-2xl light:shadow-md relative transition-colors">
       {/* Sandbox Header / Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02] gap-4">
+      <div className="flex flex-wrap items-center justify-between px-6 py-4 border-b border-white/10 light:border-[#89958B]/25 bg-white/[0.02] light:bg-[#F5F0E6]/70 gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 rounded-full bg-cyan-400 animate-pulse" />
-          <span className="font-mono text-xs uppercase tracking-wider text-slate-300 font-semibold">
+          <div className="w-3 h-3 rounded-full bg-cyan-400 light:bg-[#702B40] animate-pulse" />
+          <span className="font-mono text-xs uppercase tracking-wider text-slate-300 light:text-[#252B29] font-semibold">
             Matter.js 2D Physics Sandbox
           </span>
-          <span className="hidden sm:inline-block text-[11px] font-mono text-cyan-400/80 bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800/40">
+          <span className="hidden sm:inline-block text-[11px] font-mono text-cyan-400/80 light:text-[#702B40] bg-cyan-950/60 light:bg-[#702B40]/10 px-2 py-0.5 rounded border border-cyan-800/40 light:border-[#702B40]/25">
             Click &amp; Toss Badges
           </span>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            onClick={() => setIsTouchDragEnabled((prev) => !prev)}
+            className={`sm:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors cursor-pointer ${
+              isTouchDragEnabled
+                ? "bg-cyan-500/20 light:bg-[#702B40] border-cyan-400/50 light:border-[#702B40] text-cyan-300 light:text-[#FAF7F2]"
+                : "bg-white/5 light:bg-[#FAF7F2] border-white/10 light:border-[#89958B]/35 text-slate-300 light:text-[#252B29]"
+            }`}
+            title="Toggle touch dragging vs page scrolling on mobile"
+          >
+            {isTouchDragEnabled ? (
+              <>
+                <Unlock className="w-3.5 h-3.5" />
+                <span>Touch Drag: On</span>
+              </>
+            ) : (
+              <>
+                <Lock className="w-3.5 h-3.5" />
+                <span>Scroll Safe</span>
+              </>
+            )}
+          </button>
+
           <button
             onClick={toggleGravity}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-cyan-400 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 light:bg-[#FAF7F2] hover:bg-white/10 light:hover:bg-[#F5F0E6] border border-white/10 light:border-[#89958B]/35 text-xs font-mono text-slate-300 light:text-[#252B29] hover:text-cyan-400 light:hover:text-[#702B40] transition-colors cursor-pointer"
             title="Cycle Gravity (Normal / Zero-G / Inverted)"
           >
-            <Compass className="w-3.5 h-3.5 text-cyan-400" />
+            <Compass className="w-3.5 h-3.5 text-cyan-400 light:text-[#702B40]" />
             <span>
               Gravity:{" "}
               {gravityMode === "earth"
@@ -346,34 +410,46 @@ export function SkillsSandbox() {
 
           <button
             onClick={handleScatter}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-cyan-400 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 light:bg-[#FAF7F2] hover:bg-white/10 light:hover:bg-[#F5F0E6] border border-white/10 light:border-[#89958B]/35 text-xs font-mono text-slate-300 light:text-[#252B29] hover:text-cyan-400 light:hover:text-[#702B40] transition-colors cursor-pointer"
             title="Scatter physics bodies"
           >
-            <Flame className="w-3.5 h-3.5 text-amber-400" />
+            <Flame className="w-3.5 h-3.5 text-amber-400 light:text-[#702B40]" />
             <span className="hidden sm:inline">Scatter</span>
           </button>
 
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-cyan-400 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 light:bg-[#FAF7F2] hover:bg-white/10 light:hover:bg-[#F5F0E6] border border-white/10 light:border-[#89958B]/35 text-xs font-mono text-slate-300 light:text-[#252B29] hover:text-cyan-400 light:hover:text-[#702B40] transition-colors cursor-pointer"
             title="Reset simulation"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-slate-400 hover:rotate-180 transition-transform duration-500" />
+            <RefreshCw className="w-3.5 h-3.5 text-slate-400 light:text-[#5C6764] hover:rotate-180 transition-transform duration-500" />
             <span className="hidden sm:inline">Reset</span>
           </button>
         </div>
       </div>
 
       {/* Physics Canvas Area */}
-      <div ref={containerRef} className="relative w-full h-[420px] select-none touch-none">
-        <canvas ref={canvasRef} className="block w-full h-full cursor-grab active:cursor-grabbing" />
+      <div
+        ref={containerRef}
+        className={`relative w-full h-[420px] select-none bg-transparent light:bg-[#F5F0E6]/45 ${
+          isTouchDragEnabled ? "touch-none" : "touch-pan-y sm:touch-none"
+        }`}
+      >
+        <canvas
+          ref={canvasRef}
+          className={`block w-full h-full cursor-grab active:cursor-grabbing ${
+            isTouchDragEnabled ? "pointer-events-auto" : "pointer-events-none sm:pointer-events-auto"
+          }`}
+        />
 
         {/* Ambient bottom instructions */}
-        <div className="absolute bottom-3 left-6 right-6 flex items-center justify-between text-[11px] font-mono text-slate-400 pointer-events-none">
+        <div className="absolute bottom-3 left-6 right-6 flex items-center justify-between text-[11px] font-mono text-slate-400 light:text-[#5C6764] pointer-events-none">
           <span>RIGID-BODY DYNAMICS ENABLED</span>
           <span>
             <span className="hidden sm:inline">DRAG &amp; THROW WITH CURSOR</span>
-            <span className="sm:hidden inline">DRAG WITH TOUCH</span>
+            <span className="sm:hidden inline">
+              {isTouchDragEnabled ? "DRAG WITH TOUCH" : "TAP 'SCROLL SAFE' ABOVE TO DRAG"}
+            </span>
           </span>
         </div>
       </div>

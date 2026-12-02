@@ -40,7 +40,7 @@ export function PassportPhotoCard({ className = "" }: PassportPhotoCardProps) {
         className={`relative group w-full max-w-[340px] sm:max-w-[360px] mx-auto ${className}`}
       >
         {/* Ambient Subtle Glow - Theme Adaptive */}
-        <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-b from-cyan-500/20 via-sky-500/10 to-indigo-500/20 blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+        <div className="absolute -inset-1.5 rounded-3xl bg-gradient-to-b from-cyan-500/20 via-sky-500/10 to-indigo-500/20 light:from-[#702B40]/15 light:via-[#89958B]/10 light:to-[#702B40]/15 blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
         {/* Outer Card Frame */}
         <div className="relative rounded-2xl bg-[#090f20]/90 dark:bg-[#090f20]/90 light:bg-[#FAF7F2] border border-white/10 dark:border-white/10 light:border-[#89958B]/35 shadow-2xl dark:shadow-2xl light:shadow-xl light:shadow-[#252B29]/6 backdrop-blur-xl p-4 sm:p-5 transition-all duration-300 group-hover:border-cyan-500/40 light:group-hover:border-[#702B40]/40">
@@ -101,6 +101,12 @@ export function PassportPhotoCard({ className = "" }: PassportPhotoCardProps) {
                 <ZoomIn className="w-3.5 h-3.5 text-cyan-400 light:text-[#702B40]" />
                 <span>View Full Size</span>
               </div>
+            </div>
+
+            {/* Subtle Touch-Screen Zoom Indicator */}
+            <div className="sm:hidden absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/75 light:bg-[#FAF7F2]/95 text-white light:text-[#252B29] text-[10px] font-mono border border-cyan-400/40 light:border-[#702B40]/40 shadow-md pointer-events-none">
+              <ZoomIn className="w-3 h-3 text-cyan-400 light:text-[#702B40]" />
+              <span>Zoom</span>
             </div>
 
             {/* Passport Frame Corner Accents (Top-Left & Bottom-Right) */}

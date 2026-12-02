@@ -14,7 +14,7 @@ export function EducationSection() {
   const schoolEntries = educationData.filter((e) => !e.isUndergraduate);
 
   return (
-    <section id="education" className="relative py-28 overflow-hidden bg-background">
+    <section id="education" className="section-divider relative py-24 sm:py-28 overflow-hidden bg-background">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-10 w-[450px] h-[450px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
 

@@ -141,7 +141,7 @@ export const achievementsData: AchievementItem[] = [
     statusBadge: "24H Non-Stop Sprint",
     date: "2026",
     badgeColor: "#8b5cf6",
-    previewImage: "/images/certificates/hackathon-innovation-unbound-2026.svg",
+    previewImage: "/images/certificates/vit.jpeg",
     description: "Participated in the intense 24-hour continuous hackathon sprint, designing and building a functional prototype under rigorous time and architectural constraints.",
     highlights: ["24-Hour Overnight Build", "Rapid Prototyping", "Full-Stack Deployment"],
     credentialId: "HACK-IU-2026-PART",
@@ -179,6 +179,23 @@ export const achievementsData: AchievementItem[] = [
     credentialId: "HACK-HMX-2026-PART",
   },
   {
+    id: "cert-ignitrix-hackathon-2025-mkce",
+    title: "IGNITRIX HACKATHON — IGNITRIX 2025",
+    issuerOrEvent: "M. Kumarasamy College of Engineering & Unstop",
+    category: "competitions",
+    categoryLabel: "Competitions & Achievements",
+    type: "Certificate of Participation",
+    tier: "event-hackathon",
+    statusBadge: "Hackathon Participation Verified",
+    date: "2025",
+    score: "Team Orbit Participant",
+    badgeColor: "#c70202ff",
+    previewImage: "/images/certificates/igni.jpeg",
+    description: "Participated as part of Team Orbit in the IGNITRIX HACKATHON of IGNITRIX - 2025 organized by M. Kumarasamy College of Engineering.",
+    highlights: ["IGNITRIX Hackathon", "IGNITRIX 2025", "Team Orbit", "MKCE"],
+    credentialId: "IGNITRIX-2025-ORBIT-MKCE-VISHNU",
+  },
+  {
     id: "cert-lt-techgium-9th-edition",
     title: "L&T TECHgium 9th Edition — AI - Driven BOM Converter",
     issuerOrEvent: "L&T Technology Services",
@@ -213,6 +230,23 @@ export const achievementsData: AchievementItem[] = [
     credentialId: "XERON-2K25-17042025-VISHNU",
   },
   {
+    id: "cert-botbattles-gdsc-mkce",
+    title: "BOTBATTLES — Google Student Ambassador Program",
+    issuerOrEvent: "Google Student Ambassadors (GDSC) & M. Kumarasamy College of Engineering",
+    category: "competitions",
+    categoryLabel: "Competitions & Achievements",
+    type: "Certificate of Participation",
+    tier: "event-technical",
+    statusBadge: "GDSC Event Verified",
+    date: "2025",
+    score: "GDSC Initiative Participant",
+    badgeColor: "#4285f4",
+    previewImage: "/images/certificates/battle.jpeg",
+    description: "Participated in BOTBATTLES under the GDSC initiative organized by the Google Student Ambassadors of M. Kumarasamy College of Engineering on 20-09-2025.",
+    highlights: ["BOTBATTLES", "Google Student Ambassador", "GDSC", "MKCE"],
+    credentialId: "GDSC-BOTBATTLES-20092025-VISHNU",
+  },
+  {
     id: "cert-chatbuild-gencraft25-mkce",
     title: "CHATBUILD — GENCRAFT'25 Technical Event",
     issuerOrEvent: "M. Kumarasamy College of Engineering (CSE & Unstop)",
@@ -229,23 +263,7 @@ export const achievementsData: AchievementItem[] = [
     highlights: ["CHATBUILD", "GENCRAFT'25", "CSE Event", "MKCE"],
     credentialId: "GENCRAFT25-CHATBUILD-MKCE-VISHNU",
   },
-  {
-    id: "cert-ignitrix-hackathon-2025-mkce",
-    title: "IGNITRIX HACKATHON — IGNITRIX 2025",
-    issuerOrEvent: "M. Kumarasamy College of Engineering & Unstop",
-    category: "competitions",
-    categoryLabel: "Competitions & Achievements",
-    type: "Certificate of Participation",
-    tier: "event-hackathon",
-    statusBadge: "Hackathon Participation Verified",
-    date: "2025",
-    score: "Team Orbit Participant",
-    badgeColor: "#c70202ff",
-    previewImage: "/images/certificates/igni.jpeg",
-    description: "Participated as part of Team Orbit in the IGNITRIX HACKATHON of IGNITRIX - 2025 organized by M. Kumarasamy College of Engineering.",
-    highlights: ["IGNITRIX Hackathon", "IGNITRIX 2025", "Team Orbit", "MKCE"],
-    credentialId: "IGNITRIX-2025-ORBIT-MKCE-VISHNU",
-  },
+
 
   // ==========================================
   // CATEGORY 2: ACADEMIC CERTIFICATIONS (NPTEL)
@@ -306,6 +324,23 @@ export const achievementsData: AchievementItem[] = [
   // (IBM, Coursera, Hedera, Google Cloud)
   // ==========================================
   {
+    id: "cert-genai-exchange-hackathon-2025",
+    title: "Google Cloud — Gen AI Exchange Hackathon 2025",
+    issuerOrEvent: "Google Cloud & Hack2skill",
+    category: "professional",
+    categoryLabel: "Professional Certifications",
+    type: "Certificate of Participation",
+    tier: "professional-google",
+    statusBadge: "Google Cloud & H2S Verified",
+    date: "2026",
+    score: "Prototype Submission",
+    badgeColor: "#4285f4",
+    previewImage: "/images/certificates/genAi.jpeg",
+    description: "Contributed a prototype submission under the problem statement Personalized Career and Skills Advisor at the Gen AI Exchange Hackathon 2025 by Google Cloud, powered by Hack2skill (issued 14 Jan 2026).",
+    highlights: ["Gen AI Exchange Hackathon", "Google Cloud", "Hack2skill", "Prototype Submission"],
+    credentialId: "2025H2S08GH-P1002956",
+  },
+  {
     id: "cert-saylor-cs105-python", //[cite: 5]
     title: "Saylor Academy — CS105: Introduction to Python", //[cite: 5]
     issuerOrEvent: "Saylor Academy", //[cite: 5]
@@ -340,6 +375,23 @@ export const achievementsData: AchievementItem[] = [
     credentialId: "0W1Q6UVL5DXA", //[cite: 1]
   },
   {
+    id: "cert-fewinfos-ai-tools-workshop",
+    title: "Fewinfos — AI Tools Workshop",
+    issuerOrEvent: "Fewinfos & M. Kumarasamy College of Engineering",
+    category: "professional",
+    categoryLabel: "Professional Certifications",
+    type: "Certificate of Participation",
+    tier: "event-technical",
+    statusBadge: "Workshop Participation Verified",
+    date: "2025",
+    score: "AI Tools Workshop",
+    badgeColor: "#1e3a8a",
+    previewImage: "/images/certificates/few.jpeg",
+    description: "Participated in the AI Tools Workshop focused on preparing for the AI era and leveraging AI in the modern workplace, organized by Fewinfos at M. Kumarasamy College of Engineering.",
+    highlights: ["AI Tools Workshop", "Fewinfos", "Workplace AI", "MKCE"],
+    credentialId: "FEWINFOS-AI-MKCE-VISHNU",
+  },
+  {
     id: "cert-ibm-data-science-101", //[cite: 2]
     title: "IBM — Data Science 101 (DS0101EN)", //[cite: 2]
     issuerOrEvent: "Cognitive Class & IBM Developer Skills Network", //[cite: 2]
@@ -372,6 +424,23 @@ export const achievementsData: AchievementItem[] = [
     description: "Completed a guided project authorized by Microsoft on Coursera focused on building a computer vision application using Azure Cognitive Services.", //[cite: 3]
     highlights: ["Computer Vision", "Azure Cognitive Services", "Microsoft AI", "Coursera Project"], //[cite: 3]
     credentialId: "1QSEFO96OG3B", //[cite: 3]
+  },
+  {
+    id: "cert-uniathena-ciq-ui-ux-strategy",
+    title: "UniAthena & CIQ — Basics of UI UX Strategy",
+    issuerOrEvent: "UniAthena & Cambridge International Qualifications, UK",
+    category: "professional",
+    categoryLabel: "Professional Certifications",
+    type: "Certification",
+    tier: "professional-coursera",
+    statusBadge: "Blockchain Verified Certificate",
+    date: "2026",
+    score: "Blockchain Verified Credential",
+    badgeColor: "#e11d74",
+    previewImage: "/images/certificates/ui.jpeg",
+    description: "Successfully completed Basics of UI UX Strategy developed and delivered by UniAthena in partnership with Cambridge International Qualifications, UK (30 March 2026).",
+    highlights: ["UI/UX Strategy", "UniAthena", "Cambridge International Qualifications", "Blockchain Verified"],
+    credentialId: "4356-2180-7791",
   },
   {
     id: "cert-stanford-water-service-study", //[cite: 4]

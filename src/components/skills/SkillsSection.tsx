@@ -6,7 +6,7 @@ import { Cpu, Layers, Sparkles } from "lucide-react";
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="relative py-28 overflow-hidden">
+    <section id="skills" className="section-divider relative py-24 sm:py-28 overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute top-1/3 right-0 w-96 h-96 bg-cyan-600/10 rounded-full blur-[140px] pointer-events-none" />
 

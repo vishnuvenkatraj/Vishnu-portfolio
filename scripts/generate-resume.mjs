@@ -42,15 +42,15 @@ async function generateResume() {
       y = pageHeight - margin;
 
       // Header on Page 2
-      page.drawText('VISHNU V — CURRICULUM VITAE', {
+      page.drawText('VISHNU V — RESUME', {
         x: margin,
         y: y,
         size: 8.5,
         font: fontBold,
         color: cAccent,
       });
-      page.drawText('+91 74185 63738 | vishnuvenkatraj@gmail.com', {
-        x: pageWidth - margin - fontRegular.widthOfTextAtSize('+91 74185 63738 | vishnuvenkatraj@gmail.com', 8.5),
+      page.drawText('+91 74185 63738  |  vishnuvenkatraj@gmail.com', {
+        x: pageWidth - margin - fontRegular.widthOfTextAtSize('+91 74185 63738  |  vishnuvenkatraj@gmail.com', 8.5),
         y: y,
         size: 8.5,
         font: fontRegular,
@@ -70,12 +70,12 @@ async function generateResume() {
   }
 
   function drawSectionHeader(title) {
-    checkPageBreak(32);
-    y -= 6;
+    checkPageBreak(30);
+    y -= 5;
     page.drawText(title.toUpperCase(), {
       x: margin,
       y: y,
-      size: 10.5,
+      size: 10,
       font: fontBold,
       color: cAccent,
     });
@@ -83,7 +83,7 @@ async function generateResume() {
     page.drawLine({
       start: { x: margin, y: y },
       end: { x: pageWidth - margin, y: y },
-      thickness: 1,
+      thickness: 0.9,
       color: cAccent,
     });
     y -= 11;
@@ -150,14 +150,13 @@ async function generateResume() {
   // PAGE 1: HEADER & CANDIDATE DETAILS
   // ==========================================
   const headerTopY = y;
-  const photoW = 54;
-  const photoH = 68;
+  const photoW = 50;
+  const photoH = 64;
 
   // Draw Passport Photo on Top Right if present
   if (profileImage) {
     const photoX = pageWidth - margin - photoW;
-    const photoY = headerTopY - photoH + 8;
-    // Draw photo border
+    const photoY = headerTopY - photoH + 10;
     page.drawRectangle({
       x: photoX - 1.5,
       y: photoY - 1.5,
@@ -179,17 +178,17 @@ async function generateResume() {
   page.drawText('VISHNU V', {
     x: margin,
     y: y,
-    size: 22,
+    size: 21,
     font: fontBold,
     color: cBlack,
   });
-  y -= 18;
+  y -= 17;
 
   // Contact line 1
-  page.drawText('+91 74185 63738   |   vishnuvenkatraj@gmail.com   |   Virudhunagar, Tamil Nadu', {
+  page.drawText('+91 74185 63738  |  vishnuvenkatraj@gmail.com  |  Virudhunagar, Tamil Nadu', {
     x: margin,
     y: y,
-    size: 9.5,
+    size: 9.2,
     font: fontRegular,
     color: cDark,
   });
@@ -199,11 +198,11 @@ async function generateResume() {
   page.drawText('linkedin.com/in/vishnu-v-5aaa93350   |   github.com/vishnuvenkatraj', {
     x: margin,
     y: y,
-    size: 9.5,
+    size: 9.2,
     font: fontRegular,
     color: cAccent,
   });
-  y -= 10;
+  y -= 12;
 
   // Separator
   page.drawLine({
@@ -221,10 +220,10 @@ async function generateResume() {
   drawParagraph(
     'B.Tech Computer Science and Business Systems student with experience in developing software projects across healthcare, e-governance, and agriculture. Skilled in Java, C, Data Structures & Algorithms, and Object-Oriented Programming, with exposure to AI-integrated applications and web technologies. Completed an embedded systems internship and actively participated in hackathons and innovation events.',
     fontRegular,
-    9.5,
+    9.2,
     cBody
   );
-  y -= 3;
+  y -= 2;
 
   // ==========================================
   // EDUCATION
@@ -232,11 +231,11 @@ async function generateResume() {
   drawSectionHeader('Education');
 
   // B.Tech
-  checkPageBreak(36);
+  checkPageBreak(34);
   page.drawText('B.Tech — Computer Science and Business Systems', {
     x: margin,
     y: y,
-    size: 10,
+    size: 9.5,
     font: fontBold,
     color: cDark,
   });
@@ -247,7 +246,7 @@ async function generateResume() {
     font: fontRegular,
     color: cBody,
   });
-  y -= 12;
+  y -= 11.5;
   page.drawText('M. Kumarasamy College of Engineering', {
     x: margin,
     y: y,
@@ -270,10 +269,10 @@ async function generateResume() {
     font: fontBold,
     color: cAccent,
   });
-  y -= 14;
+  y -= 13;
 
   // HSC
-  checkPageBreak(30);
+  checkPageBreak(28);
   page.drawText('Higher Secondary Certificate (HSC)', {
     x: margin,
     y: y,
@@ -288,16 +287,16 @@ async function generateResume() {
     font: fontRegular,
     color: cBody,
   });
-  y -= 11;
-  page.drawText('SBK Higher Secondary School   |   2024', {
+  y -= 11.5;
+  page.drawText('SBK Higher Secondary School', {
     x: margin,
     y: y,
     size: 9,
     font: fontRegular,
     color: cBody,
   });
-  page.drawText('Percentage: 81.83%', {
-    x: pageWidth - margin - fontBold.widthOfTextAtSize('Percentage: 81.83%', 9),
+  page.drawText('2024  |  81.83%', {
+    x: pageWidth - margin - fontBold.widthOfTextAtSize('2024  |  81.83%', 9),
     y: y,
     size: 9,
     font: fontBold,
@@ -306,8 +305,8 @@ async function generateResume() {
   y -= 13;
 
   // SSLC
-  checkPageBreak(30);
-  page.drawText('Secondary School Leaving Certificate (SSLC)', {
+  checkPageBreak(28);
+  page.drawText('SSLC', {
     x: margin,
     y: y,
     size: 9.5,
@@ -321,74 +320,84 @@ async function generateResume() {
     font: fontRegular,
     color: cBody,
   });
-  y -= 11;
-  page.drawText('SBK Higher Secondary School   |   2022', {
+  y -= 11.5;
+  page.drawText('SBK Higher Secondary School', {
     x: margin,
     y: y,
     size: 9,
     font: fontRegular,
     color: cBody,
   });
-  page.drawText('Percentage: 78.2%', {
-    x: pageWidth - margin - fontBold.widthOfTextAtSize('Percentage: 78.2%', 9),
+  page.drawText('2022  |  78.2%', {
+    x: pageWidth - margin - fontBold.widthOfTextAtSize('2022  |  78.2%', 9),
     y: y,
     size: 9,
     font: fontBold,
     color: cDark,
   });
-  y -= 6;
-
-  // ==========================================
-  // SKILLS & AREAS OF INTEREST
-  // ==========================================
-  drawSectionHeader('Skills & Areas of Competency');
-
-  function drawSkillRow(label, items) {
-    checkPageBreak(16);
-    page.drawText(label + ':', {
-      x: margin,
-      y: y,
-      size: 9,
-      font: fontBold,
-      color: cDark,
-    });
-    const labelWidth = fontBold.widthOfTextAtSize(label + ':  ', 9);
-    page.drawText(items, {
-      x: margin + labelWidth,
-      y: y,
-      size: 9,
-      font: fontRegular,
-      color: cBody,
-    });
-    y -= 12.5;
-  }
-
-  drawSkillRow('Technical Skills', 'Java, Data Structures & Algorithms, Object-Oriented Programming, C');
-  drawSkillRow('Tools & Technologies', 'HTML & CSS, Git & GitHub, MySQL');
-  drawSkillRow('Areas of Interest', 'Database Management Systems, Business Analytics, Web Development, Software Engineering');
-  drawSkillRow('Soft Skills', 'Adaptability, Teamwork & Collaboration, Time Management, Critical Thinking');
   y -= 4;
+
+  // ==========================================
+  // AREAS OF INTEREST
+  // ==========================================
+  drawSectionHeader('Areas of Interest');
+  drawParagraph(
+    'Database Management Systems   •   Business Analytics   •   Web Development   •   Software Engineering',
+    fontRegular,
+    9,
+    cBody
+  );
+  y -= 2;
+
+  // ==========================================
+  // TECHNICAL SKILLS
+  // ==========================================
+  drawSectionHeader('Technical Skills');
+  drawParagraph(
+    'Java   •   Data Structures & Algorithms   •   Object-Oriented Programming   •   C',
+    fontRegular,
+    9,
+    cBody
+  );
+  y -= 2;
+
+  // ==========================================
+  // TOOLS & TECHNOLOGIES
+  // ==========================================
+  drawSectionHeader('Tools & Technologies');
+  drawParagraph(
+    'HTML & CSS   •   Git & GitHub   •   MySQL',
+    fontRegular,
+    9,
+    cBody
+  );
+  y -= 2;
+
+  // ==========================================
+  // SOFT SKILLS
+  // ==========================================
+  drawSectionHeader('Soft Skills');
+  drawParagraph(
+    'Adaptability   •   Teamwork & Collaboration   •   Time Management   •   Critical Thinking',
+    fontRegular,
+    9,
+    cBody
+  );
+  y -= 2;
 
   // ==========================================
   // PROJECTS
   // ==========================================
   drawSectionHeader('Projects');
 
-  // Project 1: MediConnect
+  // Project 1: AI-Powered Healthcare Management System
   checkPageBreak(65);
-  page.drawText('AI-Powered Healthcare Management System (MediConnect)', {
+  page.drawText('AI-Powered Healthcare Management System — Frontend Engineer & AI Integration Lead', {
     x: margin,
     y: y,
-    size: 9.5,
+    size: 9.3,
     font: fontBold,
     color: cDark,
-  });
-  page.drawText('Frontend Engineer & AI Integration Lead', {
-    x: pageWidth - margin - fontOblique.widthOfTextAtSize('Frontend Engineer & AI Integration Lead', 8.5),
-    y: y,
-    size: 8.5,
-    font: fontOblique,
-    color: cAccent,
   });
   y -= 11;
   page.drawText('Tech: React, Node.js, Generative AI (Gemini API), role-based authentication', {
@@ -402,23 +411,16 @@ async function generateResume() {
   drawBullet('Designed and built the frontend for a healthcare platform that digitizes clinical workflows with secure role-based access for doctors, staff, and patients.', fontRegular, 8.8, cBody);
   drawBullet('Integrated Generative AI features for symptom analysis, medical assistance, and administrative insights, reducing manual triage effort.', fontRegular, 8.8, cBody);
   drawBullet('Collaborated across frontend and AI-integration workstreams to ship a working end-to-end demo.', fontRegular, 8.8, cBody);
-  y -= 6;
+  y -= 5;
 
   // Project 2: CivicConnect
   checkPageBreak(65);
-  page.drawText('CivicConnect — AI-Powered E-Governance Platform', {
+  page.drawText('CivicConnect — AI Integration Engineer', {
     x: margin,
     y: y,
-    size: 9.5,
+    size: 9.3,
     font: fontBold,
     color: cDark,
-  });
-  page.drawText('AI Integration Engineer', {
-    x: pageWidth - margin - fontOblique.widthOfTextAtSize('AI Integration Engineer', 8.5),
-    y: y,
-    size: 8.5,
-    font: fontOblique,
-    color: cAccent,
   });
   y -= 11;
   page.drawText('Tech: React, Google Gemini API, analytics/ML for issue classification', {
@@ -432,7 +434,7 @@ async function generateResume() {
   drawBullet('Built an AI-powered e-governance platform to manage public grievances across multiple districts.', fontRegular, 8.8, cBody);
   drawBullet('Implemented analytics for duplicate-issue detection and SLA-risk prediction, helping prioritize urgent complaints.', fontRegular, 8.8, cBody);
   drawBullet('Designed the UI/UX flow to make grievance submission and tracking simple for end users.', fontRegular, 8.8, cBody);
-  y -= 6;
+  y -= 4;
 
   // ==========================================
   // PATENT PUBLICATION
@@ -444,7 +446,7 @@ async function generateResume() {
   page.drawText('FlowVault — Self-Reconfiguring Storm Drain', {
     x: margin,
     y: y,
-    size: 9.5,
+    size: 9.3,
     font: fontBold,
     color: cDark,
   });
@@ -457,27 +459,27 @@ async function generateResume() {
     contentWidth,
     8
   );
-  y -= 5;
+  y -= 4;
 
   // RESQTRAK
-  checkPageBreak(42);
-  page.drawText('RESQTRAK — Gas-Triggered Auto-Extraction (Published Patent #202641130488)', {
+  checkPageBreak(36);
+  page.drawText('RESQTRAK — Gas-Triggered Mechanical Auto-Extraction System', {
     x: margin,
     y: y,
-    size: 9.5,
+    size: 9.3,
     font: fontBold,
     color: cDark,
   });
   y -= 11;
   drawParagraph(
-    'Published Patent under Indian Patent Office (App No: 202641130488). Designed a passive H2S-triggered rescue system converting toxic gas exposure into mechanical actuation for automatic confined-space worker retrieval without electrical ignition risk.',
+    'Designed a passive H2S-triggered rescue system that converts hazardous gas exposure into mechanical actuation for automatic confined-space worker retrieval.',
     fontRegular,
     8.8,
     cBody,
     contentWidth,
     8
   );
-  y -= 6;
+  y -= 4;
 
   // ==========================================
   // INTERNSHIP
@@ -487,7 +489,7 @@ async function generateResume() {
   page.drawText('Embedded Systems Intern — Crapersoft, Coimbatore', {
     x: margin,
     y: y,
-    size: 9.5,
+    size: 9.3,
     font: fontBold,
     color: cDark,
   });
@@ -502,7 +504,7 @@ async function generateResume() {
   drawBullet('Worked hands-on with MPLAB IDE, PICkit3 Debugger, and Proteus for embedded systems development.', fontRegular, 8.8, cBody);
   drawBullet('Gained practical experience in microcontroller programming, debugging, and circuit simulation.', fontRegular, 8.8, cBody);
   drawBullet('Assisted in testing and validating embedded circuit designs before deployment.', fontRegular, 8.8, cBody);
-  y -= 6;
+  y -= 4;
 
   // ==========================================
   // CERTIFICATIONS
@@ -510,7 +512,7 @@ async function generateResume() {
   drawSectionHeader('Certifications');
   drawBullet('NPTEL — Human Computer Interaction (12 Weeks) — 95%', fontRegular, 9, cBody);
   drawBullet('NPTEL — Software Testing (12 Weeks)', fontRegular, 9, cBody);
-  y -= 6;
+  y -= 4;
 
   // ==========================================
   // ACHIEVEMENTS & RECOGNITION
@@ -520,43 +522,20 @@ async function generateResume() {
   drawBullet('1st Prize Winner – Innoverse 2026', fontRegular, 9, cBody);
   drawBullet('Dr. Kalam Young Achiever Awards 2026 — World Youth Federation', fontRegular, 9, cBody);
   drawBullet('Hackathon Participant (24 Hours) — Innovation Unbound (2026), MobilityX 2.0 (2025), Hackmatrix (2026)', fontRegular, 9, cBody);
-  y -= 6;
+  y -= 4;
 
   // ==========================================
-  // LANGUAGES & HOBBIES
+  // LANGUAGES
   // ==========================================
-  drawSectionHeader('Languages & Hobbies');
-  checkPageBreak(28);
-  page.drawText('Languages:', {
-    x: margin,
-    y: y,
-    size: 9,
-    font: fontBold,
-    color: cDark,
-  });
-  page.drawText('Tamil (Read, Write, Speak)   |   English (Read, Write, Speak)', {
-    x: margin + 70,
-    y: y,
-    size: 9,
-    font: fontRegular,
-    color: cBody,
-  });
-  y -= 13;
+  drawSectionHeader('Languages');
+  drawParagraph('Tamil — Read, Write, Speak   •   English — Read, Write, Speak', fontRegular, 9, cBody);
+  y -= 2;
 
-  page.drawText('Hobbies:', {
-    x: margin,
-    y: y,
-    size: 9,
-    font: fontBold,
-    color: cDark,
-  });
-  page.drawText('Listening to Music   |   Learning New Technologies', {
-    x: margin + 70,
-    y: y,
-    size: 9,
-    font: fontRegular,
-    color: cBody,
-  });
+  // ==========================================
+  // HOBBIES
+  // ==========================================
+  drawSectionHeader('Hobbies');
+  drawParagraph('Listening to Music   •   Learning New Technologies', fontRegular, 9, cBody);
 
   // Ensure public directory exists
   const publicDir = path.resolve('public');

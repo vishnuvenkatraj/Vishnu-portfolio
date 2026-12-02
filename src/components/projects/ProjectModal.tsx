@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Project } from "@/data/projects";
 import { SafeProjectImage } from "./SafeProjectImage";
@@ -19,6 +20,7 @@ import {
   Maximize2,
   Award,
   BookOpen,
+  Loader2,
 } from "lucide-react";
 
 interface ProjectModalProps {
@@ -27,7 +29,16 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const router = useRouter();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [isNavigating, setIsNavigating] = useState(false);
+
+  useEffect(() => {
+    setIsNavigating(false);
+    if (project) {
+      router.prefetch(`/projects/${project.slug}`);
+    }
+  }, [project, router]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -46,6 +57,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   }, [project, onClose, lightboxIndex]);
 
   if (!project) return null;
+
+  const handleOpenDedicatedPage = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (isNavigating) return;
+    setIsNavigating(true);
+    document.body.style.overflow = "unset";
+    router.push(`/projects/${project.slug}`);
+  };
 
   // Build complete list of images for lightbox: cover + gallery items
   const allImages: LightboxImage[] = [
@@ -166,11 +185,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <Link
                 href={`/projects/${project.slug}`}
-                onClick={onClose}
-                className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 light:text-[#702B40] hover:text-cyan-300 light:hover:text-[#582031] hover:underline font-semibold"
+                prefetch={true}
+                onClick={handleOpenDedicatedPage}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyan-500/10 light:bg-[#702B40]/10 border border-cyan-500/25 light:border-[#702B40]/25 text-xs font-mono text-cyan-400 light:text-[#702B40] hover:text-cyan-300 light:hover:text-[#582031] hover:bg-cyan-500/15 light:hover:bg-[#702B40]/15 font-semibold transition-all"
               >
-                <span>Open Dedicated Page</span>
-                <ArrowRight className="w-4 h-4" />
+                {isNavigating ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Opening Case Study...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Open Dedicated Page</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
               </Link>
             </div>
 

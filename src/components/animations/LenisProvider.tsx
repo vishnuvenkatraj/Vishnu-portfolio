@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, ReactNode } from "react";
+import { useEffect, useRef, ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 interface LenisProviderProps {
@@ -8,6 +9,9 @@ interface LenisProviderProps {
 }
 
 export function LenisProvider({ children }: LenisProviderProps) {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     // Check user's motion preference
     const prefersReducedMotion = window.matchMedia(
@@ -19,7 +23,7 @@ export function LenisProvider({ children }: LenisProviderProps) {
     }
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
@@ -27,6 +31,7 @@ export function LenisProvider({ children }: LenisProviderProps) {
       wheelMultiplier: 0.9,
       touchMultiplier: 1.5,
     });
+    lenisRef.current = lenis;
 
     let animationFrameId: number;
 
@@ -40,8 +45,21 @@ export function LenisProvider({ children }: LenisProviderProps) {
     return () => {
       cancelAnimationFrame(animationFrameId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    // Ensure body scroll lock is cleared and scroll resets smoothly on route change
+    document.body.style.overflow = "";
+    if (!window.location.hash) {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+  }, [pathname]);
 
   return <>{children}</>;
 }

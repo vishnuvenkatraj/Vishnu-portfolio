@@ -68,6 +68,7 @@ export default async function ProjectDetailPage({
         <div className="flex items-center justify-between">
           <Link
             href="/#projects"
+            prefetch={true}
             className="inline-flex items-center gap-2 text-xs font-mono text-cyan-400 light:text-[#702B40] hover:text-cyan-300 light:hover:text-[#551E2E] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -446,6 +447,7 @@ export default async function ProjectDetailPage({
         <div className="pt-10 border-t border-white/10 light:border-[#89958B]/25 flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link
             href={`/projects/${prevProject.slug}`}
+            prefetch={true}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 text-slate-300 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] light:shadow-sm transition-colors text-xs font-mono"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -454,6 +456,7 @@ export default async function ProjectDetailPage({
 
           <Link
             href={`/projects/${nextProject.slug}`}
+            prefetch={true}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 text-slate-300 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] light:shadow-sm transition-colors text-xs font-mono"
           >
             <span>NEXT: {nextProject.title}</span>

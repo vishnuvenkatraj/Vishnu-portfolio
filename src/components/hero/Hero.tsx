@@ -9,6 +9,7 @@ import { TechMarquee } from "./TechMarquee";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { scrollToElement } from "@/lib/utils";
 import { HackerRankIcon } from "@/components/ui/BrandIcons";
+import { showToast } from "@/components/ui/ToastNotification";
 import {
   ArrowRight,
   Download,
@@ -46,6 +47,9 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative min-h-screen pt-28 pb-16 flex flex-col justify-between overflow-hidden">
+      {/* Subtle Engineering Grid Overlay */}
+      <div className="absolute inset-0 bg-engineering-grid pointer-events-none" />
+
       {/* Background Interactive Particles */}
       <BackgroundParticles />
 
@@ -121,8 +125,7 @@ export function Hero() {
               <MagneticButton
                 href={profileData.resume.url}
                 download={profileData.resume.filename}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => showToast(`Downloading ${profileData.resume.filename}...`)}
                 className="cursor-pointer"
               >
                 <div className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.04] light:bg-[#FAF7F2] hover:bg-white/[0.08] light:hover:bg-[#F5F0E6] text-white light:text-[#252B29] border border-white/10 light:border-[#89958B]/40 hover:border-cyan-500/40 light:hover:border-[#702B40]/50 text-sm font-medium transition-all duration-300 backdrop-blur-md light:shadow-sm group">
@@ -133,6 +136,7 @@ export function Hero() {
 
               <Link
                 href="/resume"
+                prefetch={true}
                 className="flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-white/[0.03] light:bg-[#FAF7F2] hover:bg-white/[0.08] light:hover:bg-[#F5F0E6] text-slate-300 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] border border-white/10 light:border-[#89958B]/40 hover:border-cyan-500/30 light:hover:border-[#702B40]/50 text-xs font-mono transition-all duration-300 light:shadow-sm"
                 title="View formatted web resume"
               >
@@ -141,46 +145,73 @@ export function Hero() {
               </Link>
             </motion.div>
 
-            {/* Recruiter-Friendly Fast Facts Snapshot */}
+            {/* Recruiter-Friendly Fast Facts Snapshot (Clickable Shortcuts) */}
             <motion.div
               variants={itemVariants}
-              className="p-3.5 rounded-2xl bg-white/[0.02] light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 light:shadow-sm backdrop-blur-md grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+              className="p-2.5 sm:p-3 rounded-2xl bg-white/[0.02] light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 light:shadow-sm backdrop-blur-md grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2"
             >
-              <div className="space-y-0.5">
+              <button
+                type="button"
+                onClick={() => scrollToElement("education")}
+                className="space-y-0.5 text-left p-2 rounded-xl hover:bg-white/[0.05] light:hover:bg-[#F5F0E6] border border-transparent hover:border-cyan-500/25 light:hover:border-[#702B40]/25 transition-all cursor-pointer group"
+                title="Jump to Education & CGPA"
+              >
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 light:text-[#5C6764] flex items-center gap-1 font-semibold">
                   <GraduationCap className="w-3 h-3 text-cyan-400 light:text-[#702B40]" />
                   <span>Degree</span>
                 </div>
-                <div className="text-xs font-bold text-white light:text-[#252B29]">B.Tech CSBS</div>
+                <div className="text-xs font-bold text-white light:text-[#252B29] group-hover:text-cyan-300 light:group-hover:text-[#702B40] transition-colors">
+                  B.Tech CSBS
+                </div>
                 <div className="text-[10px] font-mono text-cyan-300 light:text-[#702B40]">CGPA: 8.10 / 10</div>
-              </div>
+              </button>
 
-              <div className="space-y-0.5">
+              <Link
+                href="/projects/resqtrak-mechanical-auto-extraction-system"
+                className="space-y-0.5 text-left p-2 rounded-xl hover:bg-white/[0.05] light:hover:bg-[#F5F0E6] border border-transparent hover:border-amber-500/25 light:hover:border-[#702B40]/25 transition-all cursor-pointer group block"
+                title="View RESQTRAK Published Patent Case Study"
+              >
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 light:text-[#5C6764] flex items-center gap-1 font-semibold">
                   <Award className="w-3 h-3 text-amber-400 light:text-[#702B40]" />
                   <span>Patent</span>
                 </div>
-                <div className="text-xs font-bold text-white light:text-[#252B29]">Published Patent</div>
+                <div className="text-xs font-bold text-white light:text-[#252B29] group-hover:text-amber-300 light:group-hover:text-[#702B40] transition-colors">
+                  Published Patent
+                </div>
                 <div className="text-[10px] font-mono text-amber-300 light:text-[#702B40]">IPO #202641130488</div>
-              </div>
+              </Link>
 
-              <div className="space-y-0.5">
+              <button
+                type="button"
+                onClick={() => scrollToElement("experience")}
+                className="space-y-0.5 text-left p-2 rounded-xl hover:bg-white/[0.05] light:hover:bg-[#F5F0E6] border border-transparent hover:border-emerald-500/25 light:hover:border-[#702B40]/25 transition-all cursor-pointer group"
+                title="Jump to Experience"
+              >
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 light:text-[#5C6764] flex items-center gap-1 font-semibold">
                   <Briefcase className="w-3 h-3 text-emerald-400 light:text-[#2E5E44]" />
                   <span>Internship</span>
                 </div>
-                <div className="text-xs font-bold text-white light:text-[#252B29]">Embedded Dev</div>
+                <div className="text-xs font-bold text-white light:text-[#252B29] group-hover:text-emerald-300 light:group-hover:text-[#702B40] transition-colors">
+                  Embedded Dev
+                </div>
                 <div className="text-[10px] font-mono text-emerald-300 light:text-[#2E5E44]">Crapersoft</div>
-              </div>
+              </button>
 
-              <div className="space-y-0.5">
+              <button
+                type="button"
+                onClick={() => scrollToElement("contact")}
+                className="space-y-0.5 text-left p-2 rounded-xl hover:bg-white/[0.05] light:hover:bg-[#F5F0E6] border border-transparent hover:border-indigo-500/25 light:hover:border-[#702B40]/25 transition-all cursor-pointer group"
+                title="Jump to Contact Section"
+              >
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 light:text-[#5C6764] flex items-center gap-1 font-semibold">
                   <CheckCircle2 className="w-3 h-3 text-indigo-400 light:text-[#702B40]" />
                   <span>Availability</span>
                 </div>
-                <div className="text-xs font-bold text-white light:text-[#252B29]">Full-Time / Intern</div>
+                <div className="text-xs font-bold text-white light:text-[#252B29] group-hover:text-cyan-300 light:group-hover:text-[#702B40] transition-colors">
+                  Full-Time / Intern
+                </div>
                 <div className="text-[10px] font-mono text-emerald-400 light:text-[#2E5E44]">Immediate</div>
-              </div>
+              </button>
             </motion.div>
 
             {/* Social Media Links */}
@@ -219,9 +250,13 @@ export function Hero() {
                 </a>
                 <a
                   href={`mailto:${profileData.socials.email}`}
+                  onClick={() => {
+                    navigator.clipboard?.writeText(profileData.socials.email);
+                    showToast(`Copied ${profileData.socials.email} & opening mail...`);
+                  }}
                   className="p-2.5 rounded-lg bg-white/5 light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/40 text-slate-300 light:text-[#252B29] hover:text-cyan-400 light:hover:text-[#702B40] hover:border-cyan-400/50 light:hover:border-[#702B40]/50 hover:bg-white/10 light:hover:bg-[#F5F0E6] light:shadow-sm transition-all"
                   aria-label="Send Email"
-                  title="Send Email"
+                  title={`Email ${profileData.socials.email}`}
                 >
                   <Mail className="w-4 h-4" />
                 </a>

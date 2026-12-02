@@ -19,7 +19,7 @@ export function About() {
   const [activeTab, setActiveTab] = useState<"interests" | "philosophy" | "objectives">("interests");
 
   return (
-    <section id="about" className="relative py-28 overflow-hidden bg-background">
+    <section id="about" className="section-divider relative py-24 sm:py-28 overflow-hidden bg-background">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none" />
 
@@ -117,7 +117,7 @@ export function About() {
               className="p-6 rounded-2xl bg-white/[0.02] light:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 hover:border-cyan-500/30 light:hover:border-[#702B40]/40 transition-all hover:bg-white/[0.04] light:hover:bg-[#F5F0E6] light:shadow-sm hover:light:shadow-md group flex flex-col justify-between"
             >
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 light:from-[#702B40] light:via-[#8B3751] light:to-[#451926] font-mono tracking-tight group-hover:scale-105 transition-transform origin-left">
+                <div className="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 light:from-[#702B40] light:via-[#8B3751] light:to-[#451926] font-mono tabular-nums tracking-tight group-hover:scale-105 transition-transform origin-left">
                   {metric.value}
                 </div>
                 <div className="text-xs font-semibold text-white light:text-[#252B29] mt-2 uppercase tracking-wider">

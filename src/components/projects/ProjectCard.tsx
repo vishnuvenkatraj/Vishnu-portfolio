@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Project } from "@/data/projects";
 import { SafeProjectImage } from "./SafeProjectImage";
@@ -12,6 +13,7 @@ import {
   Sparkles,
   Maximize2,
   ChevronRight,
+  Loader2,
 } from "lucide-react";
 
 interface ProjectCardProps {
@@ -21,12 +23,15 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onOpenModal, index }: ProjectCardProps) {
+  const router = useRouter();
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
+  const [isOpening, setIsOpening] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -74,7 +79,7 @@ export function ProjectCard({ project, onOpenModal, index }: ProjectCardProps) {
           />
 
           {/* Vignette Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#060a17] light:from-[#252B29]/30 via-transparent to-transparent opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#060a17] light:from-[#252B29]/20 via-transparent to-transparent opacity-90" />
 
           {/* Category Badge & Status Pill */}
           <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2 z-10">
@@ -97,7 +102,7 @@ export function ProjectCard({ project, onOpenModal, index }: ProjectCardProps) {
           <button
             onClick={() => onOpenModal(project)}
             aria-label={`Quick view ${project.title}`}
-            className="absolute top-4 right-4 p-2.5 rounded-full bg-[#060a17]/80 light:bg-[#FAF7F2]/95 backdrop-blur-md border border-white/10 light:border-[#89958B]/35 text-slate-300 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] hover:bg-cyan-500/20 light:hover:bg-[#F5F0E6] hover:border-cyan-400/50 light:hover:border-[#702B40]/50 transition-all cursor-pointer opacity-0 group-hover:opacity-100 focus:opacity-100 z-10 shadow-sm"
+            className="absolute top-4 right-4 p-2.5 rounded-full bg-[#060a17]/80 light:bg-[#FAF7F2]/95 backdrop-blur-md border border-white/10 light:border-[#89958B]/35 text-slate-300 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] hover:bg-cyan-500/20 light:hover:bg-[#F5F0E6] hover:border-cyan-400/50 light:hover:border-[#702B40]/50 transition-all cursor-pointer opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 z-10 shadow-sm"
             title="Open Quick Case Study Modal"
           >
             <Maximize2 className="w-4 h-4" />
@@ -149,20 +154,32 @@ export function ProjectCard({ project, onOpenModal, index }: ProjectCardProps) {
       </div>
 
       {/* Card Footer Actions */}
-      <div className="px-6 sm:px-7 pb-6 pt-3 border-t border-white/5 light:border-[#89958B]/25 flex items-center justify-between gap-4">
+      <div className="px-6 sm:px-7 pb-6 pt-3.5 border-t border-white/5 light:border-[#89958B]/25 flex items-center justify-between gap-4">
         {/* Case Study Link */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Link
             href={`/projects/${project.slug}`}
+            prefetch={true}
+            onMouseEnter={() => router.prefetch(`/projects/${project.slug}`)}
+            onClick={() => setIsOpening(true)}
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 light:text-[#702B40] hover:text-cyan-300 light:hover:text-[#582031] group/link transition-colors"
           >
-            <span>Full Case Study</span>
-            <ChevronRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
+            {isOpening ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>Opening...</span>
+              </>
+            ) : (
+              <>
+                <span>Full Case Study</span>
+                <ChevronRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
+              </>
+            )}
           </Link>
 
           <button
             onClick={() => onOpenModal(project)}
-            className="text-xs text-slate-400 light:text-[#5E6A66] hover:text-white light:hover:text-[#702B40] transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-white/[0.04] light:bg-[#F5F0E6] hover:bg-white/10 light:hover:bg-[#702B40]/10 border border-white/10 light:border-[#89958B]/30 hover:border-cyan-500/30 light:hover:border-[#702B40]/40 text-[11px] font-mono text-slate-300 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] transition-all cursor-pointer"
           >
             Quick View
           </button>
@@ -175,7 +192,7 @@ export function ProjectCard({ project, onOpenModal, index }: ProjectCardProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-white/5 light:bg-slate-100 hover:bg-white/10 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 border border-white/10 light:border-slate-200 transition-colors shadow-sm"
+              className="p-2 rounded-lg bg-white/5 light:bg-[#F5F0E6] hover:bg-white/10 light:hover:bg-[#702B40]/10 text-slate-300 light:text-[#252B29] hover:text-white light:hover:text-[#702B40] border border-white/10 light:border-[#89958B]/35 transition-colors shadow-sm"
               title="GitHub Repository"
             >
               <Github className="w-4 h-4" />
@@ -186,15 +203,15 @@ export function ProjectCard({ project, onOpenModal, index }: ProjectCardProps) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-cyan-500/10 light:bg-cyan-50 hover:bg-cyan-500/20 light:hover:bg-cyan-100 text-cyan-300 light:text-cyan-800 border border-cyan-500/30 light:border-cyan-300 transition-colors shadow-sm"
+              className="p-2 rounded-lg bg-cyan-500/10 light:bg-[#702B40]/10 hover:bg-cyan-500/20 light:hover:bg-[#702B40]/20 text-cyan-300 light:text-[#702B40] border border-cyan-500/30 light:border-[#702B40]/30 transition-colors shadow-sm"
               title="Live Demo"
             >
               <ArrowUpRight className="w-4 h-4" />
             </a>
           )}
           {!project.githubUrl && !project.demoUrl && (
-            <span className="text-[11px] font-mono text-slate-500 light:text-slate-500">
-              Demo available upon request
+            <span className="text-[11px] font-mono text-slate-500 light:text-[#5E6A66]">
+              Demo on request
             </span>
           )}
         </div>

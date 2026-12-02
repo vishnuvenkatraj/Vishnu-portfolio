@@ -251,10 +251,15 @@ export function RecruiterModal({ isOpen, onClose }: RecruiterModalProps) {
 
                 <a
                   href={`tel:${profileData.socials.phone.replace(/\s+/g, "")}`}
+                  onClick={() => handleCopyPhone()}
                   className="p-2 rounded-xl bg-white/5 light:bg-[#F5F0E6] hover:bg-white/10 light:hover:bg-[#FAF7F2] border border-white/10 light:border-[#89958B]/35 text-slate-300 light:text-[#252B29] transition-colors cursor-pointer"
-                  title="Call Phone"
+                  title={`Copy / Call ${profileData.socials.phone}`}
                 >
-                  <Phone className="w-4 h-4" />
+                  {copiedPhone ? (
+                    <Check className="w-4 h-4 text-emerald-400" />
+                  ) : (
+                    <Phone className="w-4 h-4" />
+                  )}
                 </a>
               </div>
             </div>
