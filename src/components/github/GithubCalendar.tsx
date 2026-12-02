@@ -7,10 +7,6 @@ import {
   ExternalLink,
   FolderGit2,
   RefreshCw,
-  Sparkles,
-  Code2,
-  CheckCircle2,
-  Clock,
 } from "lucide-react";
 
 interface Repository {
@@ -26,62 +22,86 @@ interface Repository {
 const VERIFIED_REPOSITORIES: Repository[] = [
   {
     id: 101,
-    name: "AI-Threat-Analysis",
-    description: "AI-driven threat intelligence and automated security analysis pipeline.",
-    html_url: "https://github.com/vishnuvenkatraj/AI-Threat-Analysis",
-    language: "Python",
+    name: "IntrusiGen",
+    description:
+      "AI-powered network Intrusion Detection System (IDS) featuring CSV threat analytics with GAN and XGBoost model evaluation plus real-time single and batch packet detection alongside incident alert triage and firewall IP watchlist management.",
+    html_url: "https://github.com/vishnuvenkatraj/IntrusiGen",
+    language: "TypeScript",
     stargazers_count: 0,
     forks_count: 0,
   },
   {
     id: 102,
-    name: "MEDCONNECT",
-    description: "Healthcare workflow digitization platform with role-based access control and AI symptom analysis.",
-    html_url: "https://github.com/vishnuvenkatraj/MEDCONNECT",
-    language: "JavaScript",
+    name: "Hydro-sense-",
+    description:
+      "Interactive smart irrigation web app featuring a live AI + IoT soil moisture dashboard, 3D garden visualization, and weather-aware watering automation.",
+    html_url: "https://github.com/vishnuvenkatraj/Hydro-sense-",
+    language: "TypeScript",
     stargazers_count: 0,
     forks_count: 0,
   },
   {
     id: 103,
+    name: "Mediconnect",
+    description: "Interactive hospital management system with role-based workflows and AI symptom triage.",
+    html_url: "https://github.com/vishnuvenkatraj/Mediconnect",
+    language: "TypeScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    id: 104,
+    name: "CivicConnect",
+    description:
+      "Smart Public Grievance Management Platform designed to streamline citizen complaints, enable transparent tracking, and improve accountability through intelligent issue classification.",
+    html_url: "https://github.com/vishnuvenkatraj/CivicConnect",
+    language: "TypeScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    id: 105,
+    name: "Vishnu-portfolio",
+    description:
+      "An interactive personal developer portfolio showcasing projects, technical skills, certifications, achievements, and professional journey with light and dark themes.",
+    html_url: "https://github.com/vishnuvenkatraj/Vishnu-portfolio",
+    language: "TypeScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    id: 106,
     name: "Legal-Metrology-Compliance-Checker",
-    description: "Automated regulatory compliance verification tool for e-commerce legal metrology norms.",
+    description:
+      "An automated inspection tool that scans product packaging images to verify compliance with India's Legal Metrology (LMPC) Rules.",
     html_url: "https://github.com/vishnuvenkatraj/Legal-Metrology-Compliance-Checker",
     language: "JavaScript",
     stargazers_count: 0,
     forks_count: 0,
   },
   {
-    id: 104,
-    name: "C-Programming-Quiz",
-    description: "Interactive C programming application assessing memory structures, pointers, and data types.",
-    html_url: "https://github.com/vishnuvenkatraj/C-Programming-Quiz",
-    language: "C",
-    stargazers_count: 0,
-    forks_count: 0,
-  },
-  {
-    id: 105,
-    name: "mediconnect",
-    description: "End-to-end full-stack healthcare portal integrating GenAI medical insights and appointment management.",
-    html_url: "https://github.com/vishnuvenkatraj/mediconnect",
-    language: "JavaScript",
-    stargazers_count: 0,
-    forks_count: 0,
-  },
-  {
-    id: 106,
-    name: "Vishnu-portfolio",
-    description: "Personal engineering portfolio built with Next.js 15, React 19, TypeScript, Tailwind CSS, and Matter.js.",
-    html_url: "https://github.com/vishnuvenkatraj/Vishnu-portfolio",
+    id: 107,
+    name: "AI-Threat-Analysis",
+    description: "Paste a log file, code snippet, or any suspicious text. Our AI will analyze it for threats.",
+    html_url: "https://github.com/vishnuvenkatraj/AI-Threat-Analysis",
     language: "TypeScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    id: 108,
+    name: "C-Programming-Quiz",
+    description:
+      "An interactive C Programming Quiz website covering 16 topics and 160+ questions with instant feedback and progress tracking.",
+    html_url: "https://github.com/vishnuvenkatraj/C-Programming-Quiz",
+    language: "JavaScript",
     stargazers_count: 0,
     forks_count: 0,
   },
 ];
 
-const CACHE_KEY = "github_repos_cache_v2";
-const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const CACHE_KEY = "github_repos_cache_v3";
+const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 export function GithubCalendar() {
   const [repos, setRepos] = useState<Repository[]>(VERIFIED_REPOSITORIES);
@@ -121,7 +141,7 @@ export function GithubCalendar() {
 
     try {
       const response = await fetch(
-        `https://api.github.com/users/${username}/repos?sort=updated&per_page=9`,
+        `https://api.github.com/users/${username}/repos?sort=pushed&per_page=15`,
         { signal: controller.signal }
       );
       clearTimeout(timeoutId);
@@ -179,10 +199,22 @@ export function GithubCalendar() {
       );
     }
     if (selectedFilter === "python") {
-      return repos.filter((r) => r.language === "Python" || r.name.toLowerCase().includes("threat"));
+      return repos.filter(
+        (r) =>
+          r.language === "Python" ||
+          r.name.toLowerCase().includes("threat") ||
+          r.name.toLowerCase().includes("intrus") ||
+          r.name.toLowerCase().includes("hydro") ||
+          (r.description?.toLowerCase().includes("ai") ?? false)
+      );
     }
     if (selectedFilter === "c-systems") {
-      return repos.filter((r) => r.language === "C" || r.language === "C++");
+      return repos.filter(
+        (r) =>
+          r.language === "C" ||
+          r.language === "C++" ||
+          r.name.toLowerCase().includes("c-programming")
+      );
     }
     return repos;
   }, [repos, selectedFilter]);
